@@ -1,0 +1,2457 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-lang-mode="dual">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>دليل الكتابة الأكاديمية وبناء الفقرة — Academic Writing Exam Guide (Ch 1 &amp; Ch 2)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-strong: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fbeae8;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Shared semantic tokens */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+
+      /* User-requested fonts: Cairo for Arabic, Georgia for English, Geist Mono for indices */
+      --font-ar: 'Cairo', sans-serif;
+      --font-en: Georgia, 'Times New Roman', serif;
+      --font-headline: 'Cairo', Georgia, serif;
+      --font-body: 'Cairo', Georgia, sans-serif;
+      --font-label: 'Geist Mono', 'Cairo', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-ar);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Language utility classes */
+    .ar-only { font-family: var(--font-ar); letter-spacing: 0; text-transform: none; }
+    .en-only { font-family: var(--font-en); direction: ltr; text-align: left; }
+    .en-inline { font-family: var(--font-en); direction: ltr; unicode-bidi: isolate; display: inline-block; font-weight: 600; color: var(--secondary); }
+    .mono-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: var(--label-tracking);
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    /* 3-Mode Language Visibility Rules */
+    html[data-lang-mode="ar"] .en-block { display: none !important; }
+    html[data-lang-mode="en"] .ar-block { display: none !important; }
+    html[data-lang-mode="en"] body { font-family: var(--font-en); }
+    html[data-lang-mode="dual"] .bilingual-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    html[data-lang-mode="ar"] .bilingual-grid,
+    html[data-lang-mode="en"] .bilingual-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    /* Top Control Bar & Masthead */
+    .top-control-strip {
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .top-control-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    /* Language Segmented Switcher */
+    .lang-switcher {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+      gap: var(--space-xs);
+    }
+    .lang-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 0;
+      border-radius: var(--badge-radius);
+      background: transparent;
+      color: var(--on-surface);
+      font-family: var(--font-ar);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .lang-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .lang-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Quick Chapter Navigation & Progress Strip */
+    .toc-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-bottom: var(--card-border);
+    }
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .toc-chip {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-chip:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .progress-num {
+      font-family: var(--font-label);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    /* Hero Masthead */
+    .hero-block {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-xl);
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.15;
+      margin: var(--space-sm) 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .hero-standfirst {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg);
+      line-height: 1.5;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .kpi-value {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .figure-card .kpi-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Section Structure */
+    .chapter-banner {
+      background: var(--surface-container);
+      border-top: 3px solid var(--outline);
+      border-bottom: var(--section-rule);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+      border-radius: var(--badge-radius);
+    }
+    .dossier-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding: var(--space-lg) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .section-heading {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-subhead {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    /* Bilingual Dual Cards */
+    .lang-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .lang-card.ar-block {
+      border-inline-start: 4px solid var(--secondary);
+    }
+    .lang-card.en-block {
+      border-left: 4px solid var(--tertiary);
+      direction: ltr;
+      text-align: left;
+      font-family: var(--font-en);
+    }
+    .lang-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+      display: block;
+    }
+    .lang-card h3, .lang-card h4 {
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .lang-card p {
+      margin: 0 0 var(--space-sm);
+      max-width: 65ch;
+    }
+    .lang-card p:last-child, .lang-card ul:last-child { margin-bottom: 0; }
+    .lang-card ul {
+      margin: var(--space-sm) 0;
+      padding-inline-start: var(--space-lg);
+    }
+    .lang-card li { margin-bottom: var(--space-xs); }
+
+    /* Aside / Rule Callout */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--badge-radius);
+    }
+    .aside-title {
+      font-weight: 700;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Interactive Workspace Panels */
+    .lab-panel {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .lab-title {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: 0.925rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn:active { transform: translateY(1px); }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-secondary.active-tab {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Paragraph Format Blueprint (Ch1 p.3) */
+    .paper-sheet {
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      direction: ltr;
+      text-align: left;
+      font-family: var(--font-en);
+      position: relative;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .paper-margin-line {
+      border-left: 2px solid var(--data-4);
+      padding-left: var(--space-lg);
+    }
+    .paper-title {
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin: 0 0 var(--space-md);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .paper-body {
+      line-height: 2.1;
+      font-size: 1.05rem;
+      margin: 0;
+    }
+    .paper-indent {
+      display: inline-block;
+      width: 2.5rem;
+      border-bottom: 2px dashed var(--secondary);
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--secondary);
+      margin-right: 0.25rem;
+      cursor: pointer;
+    }
+    .paper-spot {
+      padding: 2px 4px;
+      border-radius: var(--badge-radius);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .paper-spot:hover, .paper-spot.is-selected {
+      background: var(--tertiary-soft);
+      border-bottom-color: var(--tertiary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.editorial-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: start;
+      font-size: 0.95rem;
+    }
+    table.editorial-table th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-md);
+      border-bottom: 1.5px solid var(--outline);
+      color: var(--on-surface);
+    }
+    table.editorial-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.editorial-table tr:last-child td { border-bottom: 0; }
+
+    /* Interactive Capitalization Lab */
+    .cap-sentence-box {
+      direction: ltr;
+      text-align: left;
+      font-family: var(--font-en);
+      font-size: 1.25rem;
+      line-height: 1.9;
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .cap-word-btn {
+      min-height: 44px;
+      padding: 0.3rem 0.65rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-en);
+      font-size: 1.125rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .cap-word-btn:hover {
+      background: var(--tertiary-soft);
+    }
+    .cap-word-btn.word-cap {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .cap-word-btn.word-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .cap-word-btn.word-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Sentence Architecture Diagram (S+V & FANBOYS) */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .formula-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .token-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+      direction: ltr;
+    }
+    .tok {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--badge-radius);
+    }
+    .tok-s { background: var(--secondary); color: var(--on-primary); }
+    .tok-v { background: var(--primary-container); color: var(--on-primary-container); }
+    .tok-conj { background: var(--data-4); color: var(--on-error); }
+    .tok-comma { background: var(--surface-container-high); color: var(--on-surface); border: 1px solid var(--outline); }
+
+    /* Prepositional Phrase Cross-Out & S-V Agreement Simulator */
+    .sv-stage {
+      direction: ltr;
+      text-align: left;
+      font-family: var(--font-en);
+      font-size: 1.25rem;
+      line-height: 1.8;
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+    }
+    .sv-subj {
+      background: var(--secondary);
+      color: var(--on-primary);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+      font-weight: 700;
+    }
+    .sv-prep {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .sv-prep.crossed-out {
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+      text-decoration-color: var(--error);
+      opacity: 0.55;
+    }
+    .sv-verb {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+      font-weight: 700;
+    }
+
+    /* Fragment Repair Clinic */
+    .frag-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      width: fit-content;
+    }
+    .tag-error { background: var(--error-soft); color: var(--error); }
+    .tag-ok { background: var(--positive-soft); color: var(--positive); }
+    .tag-warn { background: var(--tertiary-soft); color: var(--tertiary); }
+
+    /* Writing Process Flowchart & Listing Studio */
+    .process-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .process-step {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      text-align: start;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .process-step.is-active {
+      background: var(--secondary-soft);
+      border-top-color: var(--primary-container);
+      border-color: var(--secondary);
+    }
+    .listing-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-en);
+      cursor: pointer;
+      text-align: left;
+      direction: ltr;
+      transition: all var(--dur-micro) var(--ease-out);
+    }
+    .listing-chip.is-crossed {
+      text-decoration: line-through;
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+      opacity: 0.75;
+    }
+    .listing-chip.is-kept {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+
+    /* Interactive Quiz Cards */
+    .quiz-container {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-item {
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-lg);
+    }
+    .quiz-item:last-of-type { border-bottom: 0; padding-bottom: 0; }
+    .quiz-q-title {
+      font-weight: 700;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: start;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-opt-btn.opt-correct {
+      background: var(--positive-soft);
+      border: 2px solid var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.opt-wrong {
+      background: var(--error-soft);
+      border: 2px solid var(--error);
+      color: var(--error);
+      font-weight: 700;
+    }
+    .quiz-feedback {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.925rem;
+      display: none;
+    }
+    .quiz-feedback.is-visible { display: block; }
+    .quiz-feedback.fb-ok { background: var(--positive-soft); color: var(--positive); border-inline-start: 4px solid var(--positive); }
+    .quiz-feedback.fb-err { background: var(--error-soft); color: var(--error); border-inline-start: 4px solid var(--error); }
+
+    /* Diagrams SVG Container */
+    .diagram-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-height: 150px;
+    }
+
+    /* Feedback banner */
+    .feedback-msg {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border-inline-start: 4px solid var(--secondary);
+      margin-top: var(--space-md);
+      font-size: 0.95rem;
+    }
+    .feedback-msg.msg-ok {
+      background: var(--positive-soft);
+      border-inline-start-color: var(--positive);
+      color: var(--positive);
+    }
+    .feedback-msg.msg-err {
+      background: var(--error-soft);
+      border-inline-start-color: var(--error);
+      color: var(--error);
+    }
+
+    .footer-note {
+      padding: var(--space-xl) 0 var(--space-2xl);
+      border-top: var(--section-rule);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      html[data-lang-mode="dual"] .bilingual-grid { grid-template-columns: 1fr; }
+      .paper-sheet { padding: var(--space-md); }
+      .quiz-container { padding: var(--space-md); }
+      .top-control-strip { padding: var(--space-sm) var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP LANGUAGE CONTROL BAR -->
+  <header class="top-control-strip">
+    <div class="top-control-inner">
+      <div class="brand-group">
+        <span class="dossier-pill">ACADEMIC WRITING DOSSIER</span>
+        <span class="dossier-meta">CH 1 &amp; CH 2 · EXAM PREP</span>
+      </div>
+
+      <div class="lang-switcher" role="group" aria-label="التحكم في لغة العرض">
+        <button type="button" class="lang-btn" id="btn-mode-ar" onclick="setLangMode('ar')" aria-pressed="false">
+          عربي فقط
+        </button>
+        <button type="button" class="lang-btn" id="btn-mode-en" onclick="setLangMode('en')" aria-pressed="false">
+          أنجليزي فقط
+        </button>
+        <button type="button" class="lang-btn" id="btn-mode-dual" onclick="setLangMode('dual')" aria-pressed="true">
+          عربي وانجليزي
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid" id="main-content">
+
+    <!-- Quick Navigation & Mastery Tracker -->
+    <nav class="toc-bar" aria-label="أقسام المنهج">
+      <div class="toc-links">
+        <a href="#ch1-intro" class="toc-chip">
+          <span class="ar-block">الفصل 1: الفقرة والحروف</span>
+          <span class="en-block">Ch 1: Format &amp; Caps</span>
+        </a>
+        <a href="#ch1-simple" class="toc-chip">
+          <span class="ar-block">الجملة البسيطة والتوافق</span>
+          <span class="en-block">Simple Sentences &amp; S-V</span>
+        </a>
+        <a href="#ch1-process" class="toc-chip">
+          <span class="ar-block">الناقصة وخطوات الكتابة</span>
+          <span class="en-block">Fragments &amp; Process</span>
+        </a>
+        <a href="#ch1-quiz-sec" class="toc-chip">
+          <span class="ar-block">اختبار الفصل 1</span>
+          <span class="en-block">Ch 1 Quiz</span>
+        </a>
+        <a href="#ch2-narrative" class="toc-chip">
+          <span class="ar-block">الفصل 2: السرد والزمن</span>
+          <span class="en-block">Ch 2: Narrative &amp; Time</span>
+        </a>
+        <a href="#ch2-compound" class="toc-chip">
+          <span class="ar-block">الجمل المركبة و FANBOYS</span>
+          <span class="en-block">Compound &amp; FANBOYS</span>
+        </a>
+        <a href="#ch2-quiz-sec" class="toc-chip">
+          <span class="ar-block">اختبار الفصل 2</span>
+          <span class="en-block">Ch 2 Quiz</span>
+        </a>
+      </div>
+
+      <div class="progress-pill">
+        <span class="ar-block">جاهزية الامتحان:</span>
+        <span class="en-block">Exam Readiness:</span>
+        <span class="progress-num" id="total-mastery-text">0 / 16</span>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">EXAM STUDY GUIDE</span>
+          <span class="dossier-meta">PAGES 3–16 &amp; 24–33</span>
+        </div>
+        <span class="dossier-meta">CAIRO + GEORGIA BILINGUAL EDITION</span>
+      </div>
+
+      <h1 class="hero-title ar-block">المرجع التفاعلي للكتابة الأكاديمية وبناء الفقرة الإنجليزية</h1>
+      <h1 class="hero-title en-block en-only">Interactive Academic Writing &amp; Paragraph Format Exam Guide</h1>
+
+      <p class="hero-standfirst ar-block">شرح منهجي شامل ومبسط للفصل الأول والثاني مع مختبرات تطبيقية، مخططات بصرية لبناء الجملة، واختبارات تصحيح فورية للاستعداد الكامل للامتحان.</p>
+      <p class="hero-standfirst en-block en-only">A structured review of Chapters 1 and 2 featuring interactive grammar labs, sentence architecture diagrams, and instant self-graded exam quizzes.</p>
+
+      <div class="kpi-strip">
+        <div class="figure-card">
+          <span class="kpi-label">CHAPTER 01 · PP. 3–16</span>
+          <div class="kpi-value">5</div>
+          <div class="kpi-desc ar-block">محاور: التنسيق، الحروف الكبيرة، الجملة البسيطة، الناقصة، خطوات الكتابة</div>
+          <div class="kpi-desc en-block en-only">Core units: Format, Capitalization, Simple Sentences, Fragments, Writing Process</div>
+        </div>
+        <div class="figure-card">
+          <span class="kpi-label">CHAPTER 02 · PP. 24–33</span>
+          <div class="kpi-value">4</div>
+          <div class="kpi-desc ar-block">محاور: الفقرة السردية، إشارات الزمن، الجمل المركبة، تعاريف ص33</div>
+          <div class="kpi-desc en-block en-only">Core units: Narrative Paragraphs, Time Order Signals, Compound Sentences, p.33 Terms</div>
+        </div>
+        <div class="figure-card">
+          <span class="kpi-label">INTERACTIVE LABS</span>
+          <div class="kpi-value">6</div>
+          <div class="kpi-desc ar-block">مختبرات تطبيقية: الحروف، التوافق، العبارات الخافضة، الجمل المركبة</div>
+          <div class="kpi-desc en-block en-only">Hands-on labs: Caps Toggle, S-V Agreement, Listing Filter, FANBOYS Builder</div>
+        </div>
+        <div class="figure-card">
+          <span class="kpi-label">EXAM QUESTIONS</span>
+          <div class="kpi-value">16</div>
+          <div class="kpi-desc ar-block">سؤال تقييم فوري موزعة على اختباري الفصل الأول والثاني</div>
+          <div class="kpi-desc en-block en-only">Instant-feedback exam questions split across Chapter 1 &amp; Chapter 2 quizzes</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 1 BANNER -->
+    <!-- ========================================================= -->
+    <div class="chapter-banner" id="ch1-intro">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">CHAPTER 01</span>
+          <span class="dossier-meta">PARAGRAPH FORMAT · PAGES 3–16</span>
+        </div>
+      </div>
+      <h2 class="section-heading ar-block">الفصل الأول: تنسيق الفقرة، الحروف الكبيرة، الجملة البسيطة وخطوات الكتابة</h2>
+      <h2 class="section-heading en-block en-only">Chapter 1: Paragraph Format, Capitalization, Simple Sentences &amp; Writing Process</h2>
+    </div>
+
+    <!-- SECTION 1.1: PAGE 3 DEFINITIONS & FORMAT -->
+    <section class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">01</span>
+          <span class="dossier-meta">PAGE 3 · DEFINITIONS &amp; FORMAT</span>
+        </div>
+      </div>
+
+      <h3 class="section-heading ar-block">تعاريف الكتابة الأكاديمية والفقرة (ص3)</h3>
+      <h3 class="section-heading en-block en-only">Academic Writing &amp; Paragraph Definitions (p. 3)</h3>
+
+      <div class="bilingual-grid">
+        <div class="lang-card ar-block">
+          <span class="lang-badge">الشرح بالعربية — ص3</span>
+          <h4>1. ما هي الكتابة الأكاديمية (<bdi dir="ltr" class="en-inline">Academic Writing</bdi>)؟</h4>
+          <p>هي نوع الكتابة الرسمي المستخدم في المرحلتين الثانوية والجامعية. تختلف تماماً عن <strong>الكتابة الإبداعية</strong> (<bdi dir="ltr" class="en-inline">Creative Writing</bdi> كالقصص) وعن <strong>الكتابة الشخصية</strong> (<bdi dir="ltr" class="en-inline">Personal Writing</bdi> كالرسائل للأصدقاء). في الكتابة الأكاديمية يُمنع استخدام العامية أو الاختصارات (<bdi dir="ltr" class="en-inline">isn't → is not</bdi>) وتُلتزم قواعد صارمة في الترقيم وبناء الجملة وتنسيق الفقرة.</p>
+
+          <h4>2. ما هي الفقرة (<bdi dir="ltr" class="en-inline">Paragraph</bdi>)؟</h4>
+          <p>هي مجموعة من الجمل المترابطة التي تناقش <strong>فكرة رئيسية واحدة فقط</strong> (<bdi dir="ltr" class="en-inline">one main idea</bdi>). قد تتكون من جملة واحدة أو عشر جمل؛ عدد الجمل ليس مهماً بقدر أن تكون كافية لتطوير الفكرة بوضوح.</p>
+        </div>
+
+        <div class="lang-card en-block en-only">
+          <span class="lang-badge">ENGLISH TEXTBOOK DEFINITION — P. 3</span>
+          <h4>1. Academic Writing</h4>
+          <p><strong>Academic writing</strong> is the kind of writing used in high school and college classes. It differs from <em>creative writing</em> (storytelling) and <em>personal writing</em> (letters/e-mails to friends). Academic writing avoids slang and contractions (use <em>is not</em> instead of <em>isn't</em>) and follows formal conventions of grammar, punctuation, and format.</p>
+
+          <h4>2. Paragraph</h4>
+          <p>A <strong>paragraph</strong> is a group of related sentences that discusses <strong>one (and usually only one) main idea</strong>. A paragraph can be as short as one sentence or as long as ten sentences; the exact count is unimportant as long as the main idea is developed clearly.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Paragraph Format Blueprint -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <div>
+            <h4 class="lab-title ar-block">مخطط تفاعلي: شروط تنسيق الفقرة الأكاديمية (اضغط على الأجزاء المظللة)</h4>
+            <h4 class="lab-title en-block en-only">Interactive Blueprint: Academic Paragraph Format (Click highlighted elements)</h4>
+          </div>
+          <span class="mono-tag">PAGE 3 FORMAT MODEL</span>
+        </div>
+
+        <div class="paper-sheet">
+          <div class="paper-margin-line">
+            <div class="paper-title paper-spot" onclick="inspectFormat('title')">My Grandfather</div>
+            <p class="paper-body">
+              <span class="paper-indent" onclick="inspectFormat('indent')" title="Click to inspect indentation">INDENT</span>
+              <span class="paper-spot" onclick="inspectFormat('topic')">My grandfather is a very generous and hardworking man.</span>
+              <span class="paper-spot" onclick="inspectFormat('body')">He wakes up early every morning to tend his garden and help his neighbors. Even when he is tired, he always smiles and offers kind advice to everyone in our family.</span>
+              <span class="paper-spot" onclick="inspectFormat('spacing')">His dedication teaches us to value both effort and kindness every single day.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="feedback-msg" id="format-inspector-msg">
+          <span class="ar-block">اضغط على <strong>العنوان</strong> أو <strong>المسافة البادئة (INDENT)</strong> أو أي جملة في النموذج أعلاه لعرض قاعدة التنسيق الخاصة بها.</span>
+          <span class="en-block en-only">Click the <strong>Title</strong>, <strong>INDENT</strong> marker, or any sentence above to inspect its academic formatting rule.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1.2: PAGES 7-9 CAPITALIZATION RULES -->
+    <section class="section-block" id="ch1-caps">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">02</span>
+          <span class="dossier-meta">PAGES 7–9 · CAPITALIZATION RULES</span>
+        </div>
+      </div>
+
+      <h3 class="section-heading ar-block">قواعد الحروف الكبيرة (<bdi dir="ltr" class="en-inline">Capitalization Rules</bdi>) — ص7–9</h3>
+      <h3 class="section-heading en-block en-only">Capitalization Rules — Pages 7–9</h3>
+
+      <div class="table-wrap">
+        <table class="editorial-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th><span class="ar-block">القاعدة</span><span class="en-block en-only">Rule</span></th>
+              <th><span class="ar-block">يكتب بحرف كبير (YES)</span><span class="en-block en-only">Capitalize (YES)</span></th>
+              <th><span class="ar-block">فخ الامتحان — لا يُكَبَّر (NO)</span><span class="en-block en-only">Exam Trap — Lowercase (NO)</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="mono-tag">01</span></td>
+              <td><span class="ar-block">الكلمة الأولى في الجملة والضمير <bdi dir="ltr" class="en-inline">I</bdi></span><span class="en-block en-only">First word of a sentence &amp; pronoun <em>I</em></span></td>
+              <td><span class="en-inline"><u>M</u>y friend and <u>I</u> study.</span></td>
+              <td><span class="en-inline">my friend and i study.</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono-tag">02</span></td>
+              <td><span class="ar-block">الاختصارات المكونة من الحروف الأولى</span><span class="en-block en-only">Abbreviations / acronyms from first letters</span></td>
+              <td><span class="en-inline">USA, UN, IBM, TV, AIDS</span></td>
+              <td><span class="en-inline">Usa, Tv</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono-tag">03</span></td>
+              <td><span class="ar-block">أسماء الأشخاص وألقابهم (مع الاسم فقط)</span><span class="en-block en-only">Names of people &amp; titles (with a name)</span></td>
+              <td><span class="en-inline"><u>D</u>r. <u>J</u>ones, <u>P</u>resident <u>L</u>incoln</span></td>
+              <td><span class="en-inline">a doctor, the president (alone)</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono-tag">04</span></td>
+              <td><span class="ar-block">الجنسيات، اللغات، الأديان، والمجموعات</span><span class="en-block en-only">Nationalities, languages, religions, groups</span></td>
+              <td><span class="en-inline"><u>A</u>rabic, <u>S</u>panish, <u>M</u>uslim, <u>A</u>sian</span></td>
+              <td><span class="en-inline">arabic language, muslim</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono-tag">05</span></td>
+              <td><span class="ar-block">الأماكن المحددة والمناطق الجغرافية</span><span class="en-block en-only">Specific map places &amp; geographic areas</span></td>
+              <td><span class="en-inline"><u>I</u>ndian <u>O</u>cean, the <u>M</u>iddle <u>E</u>ast</span></td>
+              <td><span class="en-inline">the ocean, drive east (direction)</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono-tag">06</span></td>
+              <td><span class="ar-block">الأيام، الأشهر، الأعياد (دون الفصول!)</span><span class="en-block en-only">Days, months, holidays (NOT seasons!)</span></td>
+              <td><span class="en-inline"><u>M</u>onday, <u>J</u>anuary, <u>R</u>amadan</span></td>
+              <td><span class="en-inline">spring, summer, fall, winter</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono-tag">07</span></td>
+              <td><span class="ar-block">المواد الدراسية (فقط مع رقم المقرر أو اللغات)</span><span class="en-block en-only">School subjects (with course # or languages)</span></td>
+              <td><span class="en-inline"><u>C</u>hemistry 101, <u>E</u>nglish, <u>F</u>rench</span></td>
+              <td><span class="en-inline">chemistry, math, history (no #)</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono-tag">08</span></td>
+              <td><span class="ar-block">عناوين الكتب والأفلام والصحف</span><span class="en-block en-only">Titles of books, films, newspapers</span></td>
+              <td><span class="en-inline"><u>W</u>ar and <u>P</u>eace, <u>T</u>he <u>N</u>ew <u>Y</u>ork <u>T</u>imes</span></td>
+              <td><span class="en-inline">Articles/short prepositions inside title: and, of, in, the</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Capitalization Lab -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <div>
+            <h4 class="lab-title ar-block">مختبر الحروف الكبيرة: اضغط على الكلمات التي تحتاج حرفاً كبيراً</h4>
+            <h4 class="lab-title en-block en-only">Capitalization Lab: Click words that must be capitalized</h4>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="loadCapSentence(0)">Sentence 1</button>
+            <button type="button" class="btn btn-secondary" onclick="loadCapSentence(1)">Sentence 2</button>
+            <button type="button" class="btn btn-secondary" onclick="loadCapSentence(2)">Sentence 3</button>
+          </div>
+        </div>
+
+        <div class="cap-sentence-box" id="cap-words-container"></div>
+
+        <div class="btn-row" style="margin-top: var(--space-md);">
+          <button type="button" class="btn" onclick="checkCapSentence()">
+            <span class="ar-block">تحقق من الإجابة</span>
+            <span class="en-block en-only">Check Capitalization</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="resetCapSentence()">
+            <span class="ar-block">إعادة المحاولة</span>
+            <span class="en-block en-only">Reset</span>
+          </button>
+        </div>
+
+        <div class="feedback-msg" id="cap-feedback">
+          <span class="ar-block">اضغط على كل كلمة يجب أن تبدأ بحرف كبير (أو تُكتب كلها بحروف كبيرة)، ثم اضغط «تحقق من الإجابة».</span>
+          <span class="en-block en-only">Click every word that needs capitalization, then press "Check Capitalization".</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1.3: PAGES 11-14 SIMPLE SENTENCES & S-V AGREEMENT -->
+    <section class="section-block" id="ch1-simple">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">03</span>
+          <span class="dossier-meta">PAGES 11–14 · SIMPLE SENTENCES &amp; S-V AGREEMENT</span>
+        </div>
+      </div>
+
+      <h3 class="section-heading ar-block">الجملة البسيطة والتوافق بين الفاعل والفعل (ص11–14)</h3>
+      <h3 class="section-heading en-block en-only">Simple Sentences &amp; Subject-Verb Agreement (pp. 11–14)</h3>
+
+      <div class="bilingual-grid">
+        <div class="lang-card ar-block">
+          <span class="lang-badge">بناء الجملة البسيطة — ص11</span>
+          <p><strong>الجملة (<bdi dir="ltr" class="en-inline">Sentence</bdi>)</strong> هي مجموعة كلمات تحتوي على فاعل (<bdi dir="ltr" class="en-inline">S</bdi>) وفعل (<bdi dir="ltr" class="en-inline">V</bdi>) وتعطي معنىً كاملاً. أما <strong>الجملة البسيطة (<bdi dir="ltr" class="en-inline">Simple Sentence</bdi>)</strong> فتتكون من زوج واحد من الفاعل والفعل، ولكن يمكن أن يكون الفاعل مركباً أو الفعل مركباً في أربعة أنماط:</p>
+        </div>
+        <div class="lang-card en-block en-only">
+          <span class="lang-badge">SIMPLE SENTENCE STRUCTURE — P. 11</span>
+          <p>A <strong>sentence</strong> has at least one subject (S) and one verb (V) and expresses a complete thought. A <strong>simple sentence</strong> has one subject-verb pair, which can appear in four valid patterns (never confuse <code>S V V</code> with a compound sentence):</p>
+        </div>
+      </div>
+
+      <!-- 4 Simple Sentence Patterns Visual Diagram -->
+      <div class="formula-grid">
+        <div class="formula-card">
+          <div class="token-row"><span class="tok tok-s">S</span><span class="tok tok-v">V</span></div>
+          <div class="en-only"><strong>One S + One V:</strong><br><em>The movie <u>started</u> on time.</em></div>
+          <div class="ar-block" style="font-size: 0.875rem; color: var(--on-surface-variant);">فاعل واحد + فعل واحد</div>
+        </div>
+        <div class="formula-card">
+          <div class="token-row"><span class="tok tok-s">S</span><span class="tok tok-s">S</span><span class="tok tok-v">V</span></div>
+          <div class="en-only"><strong>Compound S + One V:</strong><br><em><u>Ali and Sami</u> arrived early.</em></div>
+          <div class="ar-block" style="font-size: 0.875rem; color: var(--on-surface-variant);">فاعلان (فاعل مركب) + فعل واحد</div>
+        </div>
+        <div class="formula-card">
+          <div class="token-row"><span class="tok tok-s">S</span><span class="tok tok-v">V</span><span class="tok tok-v">V</span></div>
+          <div class="en-only"><strong>One S + Compound V:</strong><br><em>She <u>wrote and edited</u> the essay.</em></div>
+          <div class="ar-block" style="font-size: 0.875rem; color: var(--on-surface-variant);">فاعل واحد + فعلان (بلا فاصلة!)</div>
+        </div>
+        <div class="formula-card">
+          <div class="token-row"><span class="tok tok-s">S</span><span class="tok tok-s">S</span><span class="tok tok-v">V</span><span class="tok tok-v">V</span></div>
+          <div class="en-only"><strong>Compound S + Compound V:</strong><br><em><u>Tom and Ana</u> studied and passed.</em></div>
+          <div class="ar-block" style="font-size: 0.875rem; color: var(--on-surface-variant);">فاعلان + فعلان (تبقى جملة بسيطة)</div>
+        </div>
+      </div>
+
+      <!-- Prepositional Phrases & S-V Agreement Rules -->
+      <div class="bilingual-grid">
+        <div class="lang-card ar-block">
+          <span class="lang-badge">العبارات الخافضة وقواعد التوافق — ص12–14</span>
+          <h4>قاعدة العبارة الخافضة (<bdi dir="ltr" class="en-inline">Prepositional Phrase</bdi>)</h4>
+          <p>تتكون من حرف جر + اسم (<bdi dir="ltr" class="en-inline">in the class, of the students, on the table</bdi>). <strong>القاعدة الذهبية:</strong> الاسم داخل العبارة الخافضة <u>لا يكون فاعلاً أبداً</u>! اشطب العبارة الخافضة ذهنياً لتحديد الفاعل الحقيقي.</p>
+          <ul>
+            <li><strong>كلمات مفردة دائماً (<bdi dir="ltr" class="en-inline">Always Singular</bdi>):</strong> <bdi dir="ltr" class="en-inline">everyone, everybody, everything, someone, anyone, no one, nobody, nothing, each, every, one, either, neither</bdi>.</li>
+            <li><strong>كلمات جمع دائماً (<bdi dir="ltr" class="en-inline">Always Plural</bdi>):</strong> <bdi dir="ltr" class="en-inline">both, few, many, several</bdi>.</li>
+            <li><strong>كلمات متغيرة (<bdi dir="ltr" class="en-inline">Some, All, Most, A lot, None</bdi>):</strong> يتحدد الفعل حسب الاسم الذي بعد <bdi dir="ltr" class="en-inline">of</bdi> (مفرد/غير معدود → فعل مفرد؛ جمع → فعل جمع).</li>
+          </ul>
+        </div>
+
+        <div class="lang-card en-block en-only">
+          <span class="lang-badge">PREPOSITIONAL PHRASES &amp; S-V AGREEMENT — PP. 12–14</span>
+          <h4>Prepositional Phrase Trap</h4>
+          <p>A prepositional phrase (preposition + noun: <em>of the students, on the desk</em>) is <strong>never the subject</strong> of a sentence. Cross it out before choosing the verb.</p>
+          <ul>
+            <li><strong>Always Singular:</strong> <em>everyone, everybody, everything, someone, anyone, no one, nobody, nothing, each, every, one, either, neither</em>.</li>
+            <li><strong>Always Plural:</strong> <em>both, few, many, several</em> (plus compound subjects with <em>and</em>).</li>
+            <li><strong>Variable Words (SANAM: <em>Some, All, Most, A lot, None</em>):</strong> Look at the noun in the <em>of</em>-phrase! Singular/uncountable noun → singular verb; plural noun → plural verb.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive Prepositional Cross-Out & SANAM Lab -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <div>
+            <h4 class="lab-title ar-block">مختبر التوافق البصري: اشطب العبارة الخافضة واكتشف الفاعل الحقيقي</h4>
+            <h4 class="lab-title en-block en-only">Visual S-V Agreement Lab: Cross Out the Prepositional Phrase</h4>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary active-tab" id="sv-tab-0" onclick="selectSVCase(0)">One of...</button>
+            <button type="button" class="btn btn-secondary" id="sv-tab-1" onclick="selectSVCase(1)">Everyone...</button>
+            <button type="button" class="btn btn-secondary" id="sv-tab-2" onclick="selectSVCase(2)">Both of...</button>
+            <button type="button" class="btn btn-secondary" id="sv-tab-3" onclick="selectSVCase(3)">Some (Singular)</button>
+            <button type="button" class="btn btn-secondary" id="sv-tab-4" onclick="selectSVCase(4)">Some (Plural)</button>
+          </div>
+        </div>
+
+        <div class="sv-stage" id="sv-stage-display"></div>
+
+        <div class="btn-row" style="margin-top: var(--space-md);">
+          <button type="button" class="btn" id="sv-cross-btn" onclick="toggleSVCross()">
+            <span class="ar-block">شطب العبارة الخافضة</span>
+            <span class="en-block en-only">Cross Out Prepositional Phrase</span>
+          </button>
+        </div>
+
+        <div class="feedback-msg" id="sv-explanation"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 1.4: PAGES 14-15 FRAGMENTS & PAGES 15-16 WRITING PROCESS -->
+    <section class="section-block" id="ch1-process">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">04</span>
+          <span class="dossier-meta">PAGES 14–16 · FRAGMENTS &amp; WRITING PROCESS</span>
+        </div>
+      </div>
+
+      <h3 class="section-heading ar-block">الجمل الناقصة (<bdi dir="ltr" class="en-inline">Fragments</bdi>) وخطوات الكتابة وقوائم الأفكار (ص14–16)</h3>
+      <h3 class="section-heading en-block en-only">Sentence Fragments &amp; The Writing Process / Listing (pp. 14–16)</h3>
+
+      <div class="bilingual-grid">
+        <div class="lang-card ar-block">
+          <span class="lang-badge">الجمل الناقصة — ص14–15</span>
+          <p><strong>الجملة الناقصة (<bdi dir="ltr" class="en-inline">Sentence Fragment</bdi>)</strong> هي خطأ نحوي يحدث عندما تكون الجملة غير مكتملة لأنها: (1) تفتقد للفاعل، أو (2) تفتقد للفعل الرئيسي، أو (3) لا تعطي فكرة مكتملة (مثل جملة تابعة وحدها تبدأ بـ <bdi dir="ltr" class="en-inline">Because / When</bdi>).</p>
+        </div>
+        <div class="lang-card en-block en-only">
+          <span class="lang-badge">SENTENCE FRAGMENTS — PP. 14–15</span>
+          <p>A <strong>sentence fragment</strong> is an incomplete sentence. It happens when a group of words (1) is missing a subject, (2) is missing a main verb (e.g., an <em>-ing</em> verb without <em>be</em>), or (3) does not express a complete thought (e.g., a dependent clause standing alone).</p>
+        </div>
+      </div>
+
+      <!-- Interactive Fragment Repair Clinic -->
+      <div class="formula-grid">
+        <div class="frag-card">
+          <span class="status-tag tag-error">ERROR 01 · MISSING SUBJECT</span>
+          <div class="en-only"><strong>Fragment:</strong> <em>Is very hot in July.</em></div>
+          <div class="ar-block" style="font-size: 0.9rem;">السبب: لا يوجد فاعل قبل الفعل <bdi dir="ltr" class="en-inline">Is</bdi>.</div>
+          <button type="button" class="btn btn-secondary" onclick="revealFragFix(0)">
+            <span class="ar-block">اعرض التصحيح</span><span class="en-block en-only">Show Fix</span>
+          </button>
+          <div class="quiz-feedback" id="frag-fix-0"></div>
+        </div>
+
+        <div class="frag-card">
+          <span class="status-tag tag-error">ERROR 02 · MISSING VERB</span>
+          <div class="en-only"><strong>Fragment:</strong> <em>The students studying in the library.</em></div>
+          <div class="ar-block" style="font-size: 0.9rem;">السبب: <bdi dir="ltr" class="en-inline">studying</bdi> بدون فعل مساعد <bdi dir="ltr" class="en-inline">are</bdi>.</div>
+          <button type="button" class="btn btn-secondary" onclick="revealFragFix(1)">
+            <span class="ar-block">اعرض التصحيح</span><span class="en-block en-only">Show Fix</span>
+          </button>
+          <div class="quiz-feedback" id="frag-fix-1"></div>
+        </div>
+
+        <div class="frag-card">
+          <span class="status-tag tag-error">ERROR 03 · INCOMPLETE THOUGHT</span>
+          <div class="en-only"><strong>Fragment:</strong> <em>Because I forgot my textbook.</em></div>
+          <div class="ar-block" style="font-size: 0.9rem;">السبب: جملة سببية تابعة غير مكتملة المعنى وحدها.</div>
+          <button type="button" class="btn btn-secondary" onclick="revealFragFix(2)">
+            <span class="ar-block">اعرض التصحيح</span><span class="en-block en-only">Show Fix</span>
+          </button>
+          <div class="quiz-feedback" id="frag-fix-2"></div>
+        </div>
+      </div>
+
+      <!-- Writing Process Diagram & Interactive Listing Studio (pp. 15-16) -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <div>
+            <h4 class="lab-title ar-block">مخطط خطوات عملية الكتابة الأربع ومختبر قوائم الأفكار (<bdi dir="ltr" class="en-inline">Listing</bdi>) — ص15–16</h4>
+            <h4 class="lab-title en-block en-only">The 4-Step Writing Process &amp; Brainstorming (Listing) Studio — pp. 15–16</h4>
+          </div>
+          <span class="mono-tag">4 STEPS · PREWRITING → POLISHING</span>
+        </div>
+
+        <div class="diagram-box" style="margin-bottom: var(--space-md);">
+          <svg viewBox="0 0 820 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4-step writing process flow: Prewriting, Organizing, Writing, Polishing">
+            <rect x="0" y="0" width="820" height="110" fill="var(--surface-container-low)"/>
+            <rect x="15" y="20" width="170" height="70" rx="4" fill="var(--secondary)"/>
+            <text x="100" y="48" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--primary-container)">STEP 1</text>
+            <text x="100" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" fill="var(--on-primary)">Prewriting (Listing)</text>
+            <line x1="185" y1="55" x2="215" y2="55" stroke="var(--outline)" stroke-width="2"/>
+            <polygon points="215,50 225,55 215,60" fill="var(--outline)"/>
+
+            <rect x="225" y="20" width="170" height="70" rx="4" fill="var(--surface-container)" stroke="var(--outline)"/>
+            <text x="310" y="48" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--secondary)">STEP 2</text>
+            <text x="310" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" fill="var(--on-surface)">Organizing (Outline)</text>
+            <line x1="395" y1="55" x2="425" y2="55" stroke="var(--outline)" stroke-width="2"/>
+            <polygon points="425,50 435,55 425,60" fill="var(--outline)"/>
+
+            <rect x="435" y="20" width="170" height="70" rx="4" fill="var(--surface-container)" stroke="var(--outline)"/>
+            <text x="520" y="48" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--secondary)">STEP 3</text>
+            <text x="520" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" fill="var(--on-surface)">Writing Rough Draft</text>
+            <line x1="605" y1="55" x2="635" y2="55" stroke="var(--outline)" stroke-width="2"/>
+            <polygon points="635,50 645,55 635,60" fill="var(--outline)"/>
+
+            <rect x="645" y="20" width="160" height="70" rx="4" fill="var(--primary-container)"/>
+            <text x="725" y="48" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--on-primary-container)">STEP 4</text>
+            <text x="725" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" fill="var(--on-primary-container)">Polishing (Revise/Edit)</text>
+          </svg>
+        </div>
+
+        <div class="process-flow" id="process-steps-row">
+          <button type="button" class="process-step is-active" id="pstep-0" onclick="selectProcessStep(0)">
+            <span class="mono-tag">STEP 01 · PREWRITING</span>
+            <h4 class="ar-block" style="margin: var(--space-xs) 0;">ما قبل الكتابة: العصف الذهني</h4>
+            <h4 class="en-block en-only" style="margin: var(--space-xs) 0;">Prewriting &amp; Listing</h4>
+            <p class="ar-block" style="font-size: 0.875rem; margin: 0;">تحديد الموضوع وجمع الأفكار بقائمة (<bdi dir="ltr" class="en-inline">Listing</bdi>) دون القلق من الترتيب أو الأخطاء.</p>
+            <p class="en-block en-only" style="font-size: 0.875rem; margin: 0;">Choose a topic and gather ideas via Listing without editing yet.</p>
+          </button>
+
+          <button type="button" class="process-step" id="pstep-1" onclick="selectProcessStep(1)">
+            <span class="mono-tag">STEP 02 · ORGANIZING</span>
+            <h4 class="ar-block" style="margin: var(--space-xs) 0;">التنظيم والمخطط</h4>
+            <h4 class="en-block en-only" style="margin: var(--space-xs) 0;">Organizing (Outline)</h4>
+            <p class="ar-block" style="font-size: 0.875rem; margin: 0;">شطب الأفكار غير المناسبة وترتيب الباقي في مخطط بسيط.</p>
+            <p class="en-block en-only" style="font-size: 0.875rem; margin: 0;">Cross out irrelevant items and arrange ideas into an outline.</p>
+          </button>
+
+          <button type="button" class="process-step" id="pstep-2" onclick="selectProcessStep(2)">
+            <span class="mono-tag">STEP 03 · WRITING</span>
+            <h4 class="ar-block" style="margin: var(--space-xs) 0;">كتابة المسودة</h4>
+            <h4 class="en-block en-only" style="margin: var(--space-xs) 0;">Writing (Rough Draft)</h4>
+            <p class="ar-block" style="font-size: 0.875rem; margin: 0;">كتابة المسودة الأولى بسرعة اعتماداً على المخطط دون التوقف للتصحيح.</p>
+            <p class="en-block en-only" style="font-size: 0.875rem; margin: 0;">Write the rough draft quickly from your outline without stopping.</p>
+          </button>
+
+          <button type="button" class="process-step" id="pstep-3" onclick="selectProcessStep(3)">
+            <span class="mono-tag">STEP 04 · POLISHING</span>
+            <h4 class="ar-block" style="margin: var(--space-xs) 0;">التنقيح: المراجعة والتحرير</h4>
+            <h4 class="en-block en-only" style="margin: var(--space-xs) 0;">Polishing (Revise &amp; Edit)</h4>
+            <p class="ar-block" style="font-size: 0.875rem; margin: 0;"><strong>المراجعة (<bdi dir="ltr" class="en-inline">Revising</bdi>):</strong> المحتوى والوحدة؛ <strong>التحرير (<bdi dir="ltr" class="en-inline">Editing</bdi>):</strong> القواعد والترقيم.</p>
+            <p class="en-block en-only" style="font-size: 0.875rem; margin: 0;"><strong>Revise</strong> content &amp; organization; <strong>Edit</strong> grammar &amp; mechanics.</p>
+          </button>
+        </div>
+
+        <div class="feedback-msg" id="process-step-detail"></div>
+
+        <!-- Interactive Listing Filter Exercise -->
+        <div style="margin-top: var(--space-lg); border-top: var(--card-border); padding-top: var(--space-lg);">
+          <h4 class="ar-block" style="margin: 0 0 var(--space-sm);">تطبيق تقنية <bdi dir="ltr" class="en-inline">Listing</bdi>: موضوع «صفات المعلم الناجح» — اضغط لشطب الأفكار الخارجة عن الموضوع</h4>
+          <h4 class="en-block en-only" style="margin: 0 0 var(--space-sm);">Listing Practice: Topic "Qualities of a Good Teacher" — Click off-topic items to cross them out</h4>
+
+          <div class="btn-row" id="listing-chips-box"></div>
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn" onclick="checkListingFilter()">
+              <span class="ar-block">فحص القائمة المصفّاة</span><span class="en-block en-only">Check Filtered List</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="resetListingFilter()">
+              <span class="ar-block">إعادة ضبط القائمة</span><span class="en-block en-only">Reset List</span>
+            </button>
+          </div>
+          <div class="feedback-msg" id="listing-feedback">
+            <span class="ar-block">اضغط على العناصر غير المتعلقة بموضوع «صفات المعلم الناجح» لشطبها.</span>
+            <span class="en-block en-only">Click any brainstormed ideas that do NOT fit "Qualities of a Good Teacher" to cross them out.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 1 INTERACTIVE QUIZ -->
+    <section class="section-block" id="ch1-quiz-sec">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">CHAPTER 1 EXAM QUIZ</span>
+          <span class="dossier-meta">8 QUESTIONS · INSTANT GRADING</span>
+        </div>
+        <span class="progress-num" id="ch1-score-badge">0 / 8</span>
+      </div>
+
+      <div class="quiz-container" id="ch1-quiz-container"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 2 BANNER -->
+    <!-- ========================================================= -->
+    <div class="chapter-banner" id="ch2-narrative">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">CHAPTER 02</span>
+          <span class="dossier-meta">NARRATIVE PARAGRAPHS &amp; COMPOUND SENTENCES · PAGES 24–33</span>
+        </div>
+      </div>
+      <h2 class="section-heading ar-block">الفصل الثاني: الفقرة السردية، إشارات التسلسل الزمني والجمل المركبة</h2>
+      <h2 class="section-heading en-block en-only">Chapter 2: Narrative Paragraphs, Time Order Signals &amp; Compound Sentences</h2>
+    </div>
+
+    <!-- SECTION 2.1: PAGES 24-25 NARRATIVE & TIME ORDER SIGNALS -->
+    <section class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">05</span>
+          <span class="dossier-meta">PAGES 24–25 · NARRATIVE &amp; TIME ORDER SIGNALS</span>
+        </div>
+      </div>
+
+      <h3 class="section-heading ar-block">الفقرة السردية وإشارات التسلسل الزمني وقواعد الفاصلة (ص24–25)</h3>
+      <h3 class="section-heading en-block en-only">Narrative Paragraphs &amp; Time Order Signals (pp. 24–25)</h3>
+
+      <div class="bilingual-grid">
+        <div class="lang-card ar-block">
+          <span class="lang-badge">الفقرة السردية وإشارات الزمن — ص24–25</span>
+          <p><strong>السرد (<bdi dir="ltr" class="en-inline">Narration</bdi>)</strong> هو كتابة قصة أو سرد أحداث مرتبة حسب تسلسل وقوعها الزمني (<bdi dir="ltr" class="en-inline">Time Order / Chronological Order</bdi>). ولربط الأحداث نستخدم <strong>إشارات التسلسل الزمني</strong> (<bdi dir="ltr" class="en-inline">Time Order Signals</bdi>):</p>
+          <ul>
+            <li><strong>كلمات تأخذ فاصلة بعدها في بداية الجملة:</strong> <bdi dir="ltr" class="en-inline">First, / Second, / Third, / Next, / Finally, / Meanwhile, / Later,</bdi></li>
+            <li><strong>استثناء مهم جداً في الامتحان (بدون فاصلة!):</strong> <bdi dir="ltr" class="en-inline">Then</bdi> و <bdi dir="ltr" class="en-inline">Soon</bdi> لا نضع بعدهما فاصلة غالباً (<bdi dir="ltr" class="en-inline">Then we left the building.</bdi>).</li>
+            <li><strong>عبارات زمنية (<bdi dir="ltr" class="en-inline">Phrases</bdi>) تأخذ فاصلة بعدها في بداية الجملة:</strong> <bdi dir="ltr" class="en-inline">At first, / After that, / After a while, / In the morning, / On October 17, / At 5:04 P.M.,</bdi></li>
+          </ul>
+        </div>
+
+        <div class="lang-card en-block en-only">
+          <span class="lang-badge">NARRATIVE &amp; TIME ORDER SIGNALS — PP. 24–25</span>
+          <p><strong>Narration</strong> is story writing—describing events in the order in which they happened (<strong>time order</strong>). Writers use <strong>time order signals</strong> (words and phrases) to guide the reader clearly through time:</p>
+          <ul>
+            <li><strong>Words WITH a comma:</strong> <em>First, / Second, / Third, / Next, / Finally, / Meanwhile, / Later,</em></li>
+            <li><strong>Key Exam Exception (NO comma!):</strong> Do NOT put a comma after <em>Then</em> or <em>Soon</em> (<em>Then the lights went out.</em>).</li>
+            <li><strong>Time Phrases (WITH a comma at sentence start):</strong> <em>At first, / After that, / After a while, / In the morning, / At 5:04 P.M.,</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive Time-Order Comma & Signal Checker -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <div>
+            <h4 class="lab-title ar-block">تطبيق عملي: اختر علامة الترقيم الصحيحة لإشارة الزمن</h4>
+            <h4 class="lab-title en-block en-only">Time Order Signal Practice: Choose the Correct Punctuation</h4>
+          </div>
+          <span class="mono-tag">COMMA vs. NO COMMA</span>
+        </div>
+
+        <div class="formula-grid" id="time-signal-cards"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2.2: PAGES 28, 30-33 COMPOUND SENTENCES & FANBOYS -->
+    <section class="section-block" id="ch2-compound">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">06</span>
+          <span class="dossier-meta">PAGES 28, 30–33 · COMPOUND SENTENCES &amp; FANBOYS</span>
+        </div>
+      </div>
+
+      <h3 class="section-heading ar-block">الجمل المركبة (<bdi dir="ltr" class="en-inline">Compound Sentences</bdi>) وأدوات الربط (ص28، 30–33)</h3>
+      <h3 class="section-heading en-block en-only">Compound Sentences &amp; Coordinating Conjunctions (pp. 28, 30–33)</h3>
+
+      <!-- Visual Diagram: Simple S V V vs Compound S V, conj S V -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 820 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram comparing a simple sentence with two verbs versus a compound sentence">
+          <rect x="0" y="0" width="820" height="215" fill="var(--surface-container-low)"/>
+          <!-- Row 1: Simple Sentence (S V V) -->
+          <text x="20" y="30" font-family="Geist Mono, monospace" font-size="13" font-weight="700" fill="var(--secondary)">1. SIMPLE SENTENCE WITH COMPOUND VERB (S V V) — NO COMMA!</text>
+          <rect x="20" y="45" width="130" height="42" rx="4" fill="var(--secondary)"/>
+          <text x="85" y="71" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="700" fill="var(--on-primary)">She (S)</text>
+          <rect x="165" y="45" width="170" height="42" rx="4" fill="var(--primary-container)"/>
+          <text x="250" y="71" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="700" fill="var(--on-primary-container)">entered (V1)</text>
+          <rect x="350" y="45" width="110" height="42" rx="4" fill="var(--surface-container-high)" stroke="var(--outline)"/>
+          <text x="405" y="71" text-anchor="middle" font-family="Geist Mono, monospace" font-size="14" font-weight="700" fill="var(--on-surface)">and (NO ,)</text>
+          <rect x="475" y="45" width="220" height="42" rx="4" fill="var(--primary-container)"/>
+          <text x="585" y="71" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="700" fill="var(--on-primary-container)">closed the door (V2)</text>
+
+          <!-- Divider -->
+          <line x1="20" y1="108" x2="800" y2="108" stroke="var(--outline-variant)" stroke-dasharray="5 5"/>
+
+          <!-- Row 2: Compound Sentence (S V, conj S V) -->
+          <text x="20" y="135" font-family="Geist Mono, monospace" font-size="13" font-weight="700" fill="var(--error)">2. COMPOUND SENTENCE (S V , CONJ S V) — COMMA REQUIRED!</text>
+          <rect x="20" y="150" width="110" height="42" rx="4" fill="var(--secondary)"/>
+          <text x="75" y="176" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="700" fill="var(--on-primary)">She (S1)</text>
+          <rect x="140" y="150" width="130" height="42" rx="4" fill="var(--primary-container)"/>
+          <text x="205" y="176" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="700" fill="var(--on-primary-container)">entered (V1)</text>
+          <rect x="280" y="150" width="90" height="42" rx="4" fill="var(--data-4)"/>
+          <text x="325" y="176" text-anchor="middle" font-family="Geist Mono, monospace" font-size="15" font-weight="700" fill="var(--on-error)">, and</text>
+          <rect x="380" y="150" width="160" height="42" rx="4" fill="var(--secondary)"/>
+          <text x="460" y="176" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="700" fill="var(--on-primary)">the class (S2)</text>
+          <rect x="550" y="150" width="155" height="42" rx="4" fill="var(--primary-container)"/>
+          <text x="627" y="176" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="700" fill="var(--on-primary-container)">stood up (V2)</text>
+        </svg>
+      </div>
+
+      <div class="bilingual-grid">
+        <div class="lang-card ar-block">
+          <span class="lang-badge">أدوات الربط الأساسية (<bdi dir="ltr" class="en-inline">FANBOYS: and, but, so, or</bdi>)</span>
+          <p>تتكون <strong>الجملة المركبة (<bdi dir="ltr" class="en-inline">Compound Sentence</bdi>)</strong> من جملتين مستقلتين (<bdi dir="ltr" class="en-inline">Independent Clauses</bdi>) تربطهما <strong>فاصلة (,)</strong> تليها إحدى أدوات الربط:</p>
+          <ul>
+            <li><bdi dir="ltr" class="en-inline">, and</bdi> — لإضافة فكرة متشابهة أو حدث تالٍ.</li>
+            <li><bdi dir="ltr" class="en-inline">, but</bdi> — لإظهار التناقض أو الاختلاف.</li>
+            <li><bdi dir="ltr" class="en-inline">, so</bdi> — لإظهار النتيجة (السبب ثم النتيجة).</li>
+            <li><bdi dir="ltr" class="en-inline">, or</bdi> — لإظهار الاختيار أو البديل.</li>
+          </ul>
+          <p><strong>تحذير <bdi dir="ltr" class="en-inline">Comma Splice</bdi>:</strong> ربط جملتين مستقلتين بفاصلة فقط دون أداة ربط هو خطأ شائع في الامتحان (<bdi dir="ltr" class="en-inline">It rained, we stayed home.</bdi> خطأ!).</p>
+        </div>
+
+        <div class="lang-card en-block en-only">
+          <span class="lang-badge">COORDINATING CONJUNCTIONS — PP. 28, 30–32</span>
+          <p>A <strong>compound sentence</strong> joins two <strong>independent clauses</strong> using a <strong>comma (,) + coordinating conjunction</strong> (<em>S V , conj S V</em>):</p>
+          <ul>
+            <li><strong>, and</strong> — connects similar ideas or adds information.</li>
+            <li><strong>, but</strong> — connects contrasting or opposite ideas.</li>
+            <li><strong>, so</strong> — introduces a result / effect of the first clause.</li>
+            <li><strong>, or</strong> — presents a choice or alternative.</li>
+          </ul>
+          <p><strong>Comma Splice Error:</strong> Never join two independent clauses with only a comma (<em>It rained, we stayed home.</em> — Incorrect). Add a coordinating conjunction (<em>, so</em>).</p>
+        </div>
+      </div>
+
+      <!-- Interactive Compound Sentence Builder -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <div>
+            <h4 class="lab-title ar-block">مختبر بناء الجمل المركبة: اختر السيناريو وأداة الربط المناسبة</h4>
+            <h4 class="lab-title en-block en-only">Compound Sentence Builder: Choose Scenario &amp; Conjunction</h4>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary active-tab" id="cmp-sc-0" onclick="selectCompoundScenario(0)">Addition (and)</button>
+            <button type="button" class="btn btn-secondary" id="cmp-sc-1" onclick="selectCompoundScenario(1)">Contrast (but)</button>
+            <button type="button" class="btn btn-secondary" id="cmp-sc-2" onclick="selectCompoundScenario(2)">Result (so)</button>
+            <button type="button" class="btn btn-secondary" id="cmp-sc-3" onclick="selectCompoundScenario(3)">Choice (or)</button>
+          </div>
+        </div>
+
+        <div class="sv-stage" id="compound-builder-stage"></div>
+
+        <div class="btn-row" style="margin-top: var(--space-md);">
+          <button type="button" class="btn btn-secondary" onclick="testConjunction('and')">, and</button>
+          <button type="button" class="btn btn-secondary" onclick="testConjunction('but')">, but</button>
+          <button type="button" class="btn btn-secondary" onclick="testConjunction('so')">, so</button>
+          <button type="button" class="btn btn-secondary" onclick="testConjunction('or')">, or</button>
+        </div>
+
+        <div class="feedback-msg" id="compound-feedback"></div>
+      </div>
+
+      <!-- Page 33 Important Terms & Definitions -->
+      <div class="aside-box" id="ch2-p33-terms">
+        <h4 class="aside-title">
+          <span class="mono-tag">PAGE 33 REVIEW</span>
+          <span class="ar-block">التعاريف والمصطلحات المهمة للامتحان (ص33)</span>
+          <span class="en-block en-only">Essential Key Terms &amp; Definitions (p. 33)</span>
+        </h4>
+        <div class="formula-grid" style="margin-top: var(--space-md);">
+          <div class="figure-card">
+            <strong class="en-inline">Independent Clause</strong>
+            <p class="ar-block" style="font-size: 0.9rem; margin: var(--space-xs) 0 0;">جملة مستقلة تحتوي على فاعل وفعل وتعطي معنىً تاماً يمكن أن تقف وحدها.</p>
+            <p class="en-block en-only" style="font-size: 0.9rem; margin: var(--space-xs) 0 0;">A clause with S + V that expresses a complete thought and can stand alone.</p>
+          </div>
+          <div class="figure-card">
+            <strong class="en-inline">Compound Sentence</strong>
+            <p class="ar-block" style="font-size: 0.9rem; margin: var(--space-xs) 0 0;">جملتان مستقلتان أو أكثر مربوطتان بفاصلة وأداة ربط (<bdi dir="ltr" class="en-inline">, and / but / so / or</bdi>).</p>
+            <p class="en-block en-only" style="font-size: 0.9rem; margin: var(--space-xs) 0 0;">Two or more independent clauses joined by a comma and a coordinating conjunction.</p>
+          </div>
+          <div class="figure-card">
+            <strong class="en-inline">Coordinating Conjunction</strong>
+            <p class="ar-block" style="font-size: 0.9rem; margin: var(--space-xs) 0 0;">أداة ربط تصل بين عناصر متساوية نحوياً (<bdi dir="ltr" class="en-inline">FANBOYS: for, and, nor, but, or, yet, so</bdi>).</p>
+            <p class="en-block en-only" style="font-size: 0.9rem; margin: var(--space-xs) 0 0;">A connecting word (FANBOYS) that joins equal grammatical structures or independent clauses.</p>
+          </div>
+          <div class="figure-card">
+            <strong class="en-inline">Comma Splice</strong>
+            <p class="ar-block" style="font-size: 0.9rem; margin: var(--space-xs) 0 0;">خطأ كتابي يحدث عند وصل جملتين مستقلتين بفاصلة فقط دون أداة ربط.</p>
+            <p class="en-block en-only" style="font-size: 0.9rem; margin: var(--space-xs) 0 0;">A punctuation error caused by joining two independent clauses with only a comma.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2 INTERACTIVE QUIZ -->
+    <section class="section-block" id="ch2-quiz-sec">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">CHAPTER 2 EXAM QUIZ</span>
+          <span class="dossier-meta">8 QUESTIONS · INSTANT GRADING</span>
+        </div>
+        <span class="progress-num" id="ch2-score-badge">0 / 8</span>
+      </div>
+
+      <div class="quiz-container" id="ch2-quiz-container"></div>
+
+      <div class="btn-row" style="justify-content: flex-end; margin-top: var(--space-md);">
+        <button type="button" class="btn btn-secondary" id="reset-all-btn" onclick="resetAllProgress(this)">
+          <span class="ar-block">تصفير جميع الإجابات والبدء من جديد</span>
+          <span class="en-block en-only">Reset All Progress</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <div>
+        <span class="ar-block">المصدر الدراسي: كتاب الكتابة الأكاديمية (Writing Edition — الفصل الأول ص3–16 والفصل الثاني ص24–33).</span>
+        <span class="en-block en-only">Source Material: Writing Edition (Chapter 1: pp. 3–16 &amp; Chapter 2: pp. 24–33).</span>
+      </div>
+      <div class="mono-tag">ACADEMIC WRITING · CH1 &amp; CH2 EXAM REVIEW</div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================
+    // GLOBAL APPLICATION STATE (Persisted via notebookAppApi)
+    // =========================================================
+    var appState = {
+      langMode: 'dual',
+      ch1Answers: {},
+      ch2Answers: {}
+    };
+
+    // =========================================================
+    // 1. LANGUAGE SWITCHER (عربي فقط / أنجليزي فقط / عربي وانجليزي)
+    // =========================================================
+    function setLangMode(mode) {
+      appState.langMode = mode;
+      var root = document.documentElement;
+      root.setAttribute('data-lang-mode', mode);
+      if (mode === 'en') {
+        root.setAttribute('dir', 'ltr');
+        root.setAttribute('lang', 'en');
+      } else {
+        root.setAttribute('dir', 'rtl');
+        root.setAttribute('lang', 'ar');
+      }
+
+      var modes = ['ar', 'en', 'dual'];
+      for (var i = 0; i < modes.length; i++) {
+        var btn = document.getElementById('btn-mode-' + modes[i]);
+        if (btn) {
+          btn.setAttribute('aria-pressed', modes[i] === mode ? 'true' : 'false');
+        }
+      }
+      saveStateSafe();
+    }
+
+    // =========================================================
+    // 2. PARAGRAPH FORMAT INSPECTOR (CH1 P.3)
+    // =========================================================
+    var formatNotes = {
+      title: {
+        ar: `<strong>العنوان (Title):</strong> يُكتب في منتصف السطر الأول أعلى الفقرة، ولا يُكتب تحته خط ولا يُختم بنقطة. تُكَبَّر الكلمات المهمة فيه.`,
+        en: `<strong>Title:</strong> Centered at the top of the page. Do not underline it or put a period at the end. Capitalize major words.`
+      },
+      indent: {
+        ar: `<strong>المسافة البادئة (Indentation):</strong> اترك فراغاً بمقدار نصف بوصة (نحو 5 مسافات) في بداية السطر الأول من الفقرة فقط.`,
+        en: `<strong>Indentation:</strong> Indent the first line of every paragraph about 0.5 inch (5 spaces) from the left margin.`
+      },
+      topic: {
+        ar: `<strong>جملة الموضوع (Topic Sentence):</strong> تعلن الفكرة الرئيسية الواحدة للفقرة. كل الجمل التالية يجب أن تدعم هذه الفكرة.`,
+        en: `<strong>Topic Sentence:</strong> States the single main idea of the paragraph. Every following sentence must relate to it.`
+      },
+      body: {
+        ar: `<strong>الهوامش (Margins):</strong> اترك هامشاً أبيض واضحاً على جانبي الورقة (يميناً ويساراً)، واكتب جملاً متصلة في كتلة واحدة دون البدء بسطر جديد لكل جملة.`,
+        en: `<strong>Margins &amp; Flow:</strong> Leave clean 1-inch margins on both sides and do not start each new sentence on a new line.`
+      },
+      spacing: {
+        ar: `<strong>تباعد الأسطر (Double-Spacing):</strong> في الكتابة الأكاديمية تُترك مسافة سطر فارغ بين السطور (Double-spaced) لتسهيل القراءة والتصحيح.`,
+        en: `<strong>Double-Spacing:</strong> Academic papers are double-spaced so instructors have room to write comments and corrections.`
+      }
+    };
+
+    function inspectFormat(part) {
+      var box = document.getElementById('format-inspector-msg');
+      var info = formatNotes[part];
+      if (!box || !info) return;
+      box.className = 'feedback-msg msg-ok';
+      box.innerHTML = `<div class="ar-block">${info.ar}</div><div class="en-block en-only">${info.en}</div>`;
+    }
+
+    // =========================================================
+    // 3. CAPITALIZATION INTERACTIVE LAB (CH1 PP.7-9)
+    // =========================================================
+    var capSentences = [
+      {
+        words: [`last`, `monday`, `dr.`, `ali`, `and`, `i`, `visited`, `the`, `middle`, `east`, `in`, `january.`],
+        mustCap: [0, 1, 2, 3, 5, 8, 9, 11],
+        ruleAr: `<strong>التصحيح:</strong> <bdi dir="ltr" class="en-inline">Last</bdi> (أول كلمة)، <bdi dir="ltr" class="en-inline">Monday</bdi> (يوم)، <bdi dir="ltr" class="en-inline">Dr. Ali</bdi> (لقب مع اسم)، <bdi dir="ltr" class="en-inline">I</bdi> (الضمير)، <bdi dir="ltr" class="en-inline">Middle East</bdi> (منطقة جغرافية محددة)، <bdi dir="ltr" class="en-inline">January</bdi> (شهر). بينما <bdi dir="ltr" class="en-inline">and / the / in</bdi> تبقى صغيرة.`,
+        ruleEn: `<strong>Rule Breakdown:</strong> <em>Last</em> (sentence start), <em>Monday</em> (day), <em>Dr. Ali</em> (title + name), <em>I</em> (pronoun), <em>Middle East</em> (specific geographic area), <em>January</em> (month).`
+      },
+      {
+        words: [`in`, `summer,`, `maria`, `studies`, `biology`, `101`, `and`, `spanish`, `at`, `oxford`, `university.`],
+        mustCap: [0, 2, 4, 7, 9, 10],
+        ruleAr: `<strong>التصحيح:</strong> <bdi dir="ltr" class="en-inline">In</bdi> (أول كلمة)، <bdi dir="ltr" class="en-inline">summer</bdi> فصل (لا يُكَبَّر!)، <bdi dir="ltr" class="en-inline">Maria</bdi> (اسم)، <bdi dir="ltr" class="en-inline">Biology 101</bdi> (مادة مع رقم المقرر)، <bdi dir="ltr" class="en-inline">Spanish</bdi> (لغة)، <bdi dir="ltr" class="en-inline">Oxford University</bdi> (مؤسسة محددة).`,
+        ruleEn: `<strong>Rule Breakdown:</strong> <em>In</em> (first word), <em>summer</em> (seasons stay lowercase!), <em>Maria</em> (name), <em>Biology</em> (subject with course # 101), <em>Spanish</em> (language), <em>Oxford University</em> (specific organization).`
+      },
+      {
+        words: [`the`, `un`, `president`, `watched`, `star`, `wars`, `on`, `tv`, `during`, `winter.`],
+        mustCap: [0, 1, 4, 5, 7],
+        ruleAr: `<strong>التصحيح:</strong> <bdi dir="ltr" class="en-inline">The</bdi> (أول كلمة)، <bdi dir="ltr" class="en-inline">UN</bdi> و <bdi dir="ltr" class="en-inline">TV</bdi> (اختصارات)، <bdi dir="ltr" class="en-inline">Star Wars</bdi> (عنوان فيلم)، بينما <bdi dir="ltr" class="en-inline">president</bdi> (لقب بدون اسم شخص) و <bdi dir="ltr" class="en-inline">winter</bdi> (فصل) تبقيان صغيرتين!`,
+        ruleEn: `<strong>Rule Breakdown:</strong> <em>The</em> (first word), <em>UN</em> &amp; <em>TV</em> (abbreviations), <em>Star Wars</em> (film title). Notice <em>president</em> (no name) and <em>winter</em> (season) stay lowercase!`
+      }
+    ];
+
+    var currentCapIdx = 0;
+    var capSelected = {};
+
+    function loadCapSentence(idx) {
+      currentCapIdx = idx;
+      capSelected = {};
+      renderCapWords();
+      var fb = document.getElementById('cap-feedback');
+      if (fb) {
+        fb.className = 'feedback-msg';
+        fb.innerHTML = `<span class="ar-block">اضغط على الكلمات التي يجب كتابتها بحرف كبير في الجملة ${idx + 1}.</span><span class="en-block en-only">Click the words that require capitalization in Sentence ${idx + 1}.</span>`;
+      }
+    }
+
+    function renderCapWords() {
+      var box = document.getElementById('cap-words-container');
+      if (!box) return;
+      var item = capSentences[currentCapIdx];
+      var html = '';
+      for (var i = 0; i < item.words.length; i++) {
+        var isCap = !!capSelected[i];
+        var displayWord = isCap ? formatCapDisplay(item.words[i]) : item.words[i];
+        var cls = isCap ? 'cap-word-btn word-cap' : 'cap-word-btn';
+        html += `<button type="button" class="${cls}" id="cap-w-${i}" onclick="toggleCapWord(${i})">${displayWord}</button>`;
+      }
+      box.innerHTML = html;
+    }
+
+    function formatCapDisplay(w) {
+      if (w === 'un' || w === 'tv') return w.toUpperCase();
+      return w.charAt(0).toUpperCase() + w.slice(1);
+    }
+
+    function toggleCapWord(wordIdx) {
+      capSelected[wordIdx] = !capSelected[wordIdx];
+      renderCapWords();
+    }
+
+    function checkCapSentence() {
+      var item = capSentences[currentCapIdx];
+      var allRight = true;
+      for (var i = 0; i < item.words.length; i++) {
+        var btn = document.getElementById('cap-w-' + i);
+        var shouldCap = item.mustCap.indexOf(i) !== -1;
+        var userCap = !!capSelected[i];
+        if (btn) {
+          btn.classList.remove('word-correct', 'word-wrong');
+          if (userCap === shouldCap && shouldCap) {
+            btn.classList.add('word-correct');
+          } else if (userCap !== shouldCap) {
+            btn.classList.add('word-wrong');
+            allRight = false;
+          }
+        }
+      }
+      var fb = document.getElementById('cap-feedback');
+      if (fb) {
+        fb.className = allRight ? 'feedback-msg msg-ok' : 'feedback-msg msg-err';
+        fb.innerHTML = `<div class="ar-block">${allRight ? 'أحسنت! كل الحروف الكبيرة صحيحة. ' : 'راجع الكلمات المظللة بالأحمر. '}${item.ruleAr}</div><div class="en-block en-only">${allRight ? 'Excellent! All capitalizations match. ' : 'Check the red words. '}${item.ruleEn}</div>`;
+      }
+    }
+
+    function resetCapSentence() {
+      loadCapSentence(currentCapIdx);
+    }
+
+    // =========================================================
+    // 4. PREPOSITIONAL PHRASE & S-V AGREEMENT LAB (CH1 PP.12-14)
+    // =========================================================
+    var svCases = [
+      {
+        subj: `One`,
+        prep: `of my older sisters`,
+        verb: `lives`,
+        rest: `in Madrid.`,
+        ar: `<strong>تحليل التوافق:</strong> الفاعل الحقيقي هو <bdi dir="ltr" class="en-inline">One</bdi> (مفرد)، وليس <bdi dir="ltr" class="en-inline">sisters</bdi> لأنها داخل العبارة الخافضة <bdi dir="ltr" class="en-inline">(of my older sisters)</bdi>. لذلك نختار الفعل المفرد <bdi dir="ltr" class="en-inline">lives</bdi>.`,
+        en: `<strong>Agreement Rule:</strong> Cross out the prepositional phrase <em>(of my older sisters)</em>. The true subject is <strong>One</strong> (singular), so the verb must be <strong>lives</strong>.`
+      },
+      {
+        subj: `Everyone`,
+        prep: `in the three classes`,
+        verb: `works`,
+        rest: `very hard.`,
+        ar: `<strong>كلمة مفردة دائماً:</strong> الضمير <bdi dir="ltr" class="en-inline">Everyone</bdi> مفرد دائماً مهما كان الاسم في العبارة الخافضة جمعاً (<bdi dir="ltr" class="en-inline">classes</bdi>)، لذا يأخذ الفعل المفرد <bdi dir="ltr" class="en-inline">works</bdi>.`,
+        en: `<strong>Always Singular:</strong> <em>Everyone</em> is always singular, even when followed by a plural prepositional phrase <em>(in the three classes)</em> → <strong>works</strong>.`
+      },
+      {
+        subj: `Both`,
+        prep: `of those assignments`,
+        verb: `are`,
+        rest: `due tomorrow.`,
+        ar: `<strong>كلمة جمع دائماً:</strong> كلمة <bdi dir="ltr" class="en-inline">Both</bdi> (مثل <bdi dir="ltr" class="en-inline">few, many, several</bdi>) جمع دائماً، فتأخذ فعل الجمع <bdi dir="ltr" class="en-inline">are</bdi>.`,
+        en: `<strong>Always Plural:</strong> <em>Both</em> (along with <em>few, many, several</em>) is always plural → <strong>are</strong>.`
+      },
+      {
+        subj: `Some`,
+        prep: `of the information`,
+        verb: `was`,
+        rest: `very helpful.`,
+        ar: `<strong>كلمة متغيرة (<bdi dir="ltr" class="en-inline">Some / All / Most / A lot / None</bdi>):</strong> هنا ننظر للاسم بعد <bdi dir="ltr" class="en-inline">of</bdi>! كلمة <bdi dir="ltr" class="en-inline">information</bdi> اسم غير معدود (مفرد)، لذا نستخدم الفعل المفرد <bdi dir="ltr" class="en-inline">was</bdi>.`,
+        en: `<strong>Variable Word (SANAM):</strong> For <em>Some, All, Most, A lot, None</em>, check the noun after <em>of</em>: <em>information</em> is uncountable (singular) → <strong>was</strong>.`
+      },
+      {
+        subj: `Some`,
+        prep: `of the students`,
+        verb: `were`,
+        rest: `absent today.`,
+        ar: `<strong>كلمة متغيرة (<bdi dir="ltr" class="en-inline">Some / All / Most / A lot / None</bdi>):</strong> هنا الاسم بعد <bdi dir="ltr" class="en-inline">of</bdi> هو <bdi dir="ltr" class="en-inline">students</bdi> (جمع)، لذا يتحول الفعل إلى الجمع <bdi dir="ltr" class="en-inline">were</bdi>.`,
+        en: `<strong>Variable Word (SANAM):</strong> Here the noun after <em>of</em> is <em>students</em> (plural), so the verb becomes plural → <strong>were</strong>.`
+      }
+    ];
+
+    var currentSVIdx = 0;
+    var svCrossed = false;
+
+    function selectSVCase(idx) {
+      currentSVIdx = idx;
+      svCrossed = false;
+      for (var i = 0; i < svCases.length; i++) {
+        var t = document.getElementById('sv-tab-' + i);
+        if (t) t.classList.toggle('active-tab', i === idx);
+      }
+      renderSVStage();
+    }
+
+    function toggleSVCross() {
+      svCrossed = !svCrossed;
+      renderSVStage();
+    }
+
+    function renderSVStage() {
+      var item = svCases[currentSVIdx];
+      var stage = document.getElementById('sv-stage-display');
+      var exp = document.getElementById('sv-explanation');
+      var btn = document.getElementById('sv-cross-btn');
+      if (stage) {
+        stage.innerHTML = `<span class="sv-subj">${item.subj}</span> <span class="sv-prep ${svCrossed ? 'crossed-out' : ''}">${item.prep}</span> <span class="sv-verb">${item.verb}</span> <span>${item.rest}</span>`;
+      }
+      if (exp) {
+        exp.innerHTML = `<div class="ar-block">${item.ar}</div><div class="en-block en-only">${item.en}</div>`;
+      }
+      if (btn) {
+        btn.innerHTML = svCrossed
+          ? `<span class="ar-block">إظهار العبارة الخافضة</span><span class="en-block en-only">Restore Phrase</span>`
+          : `<span class="ar-block">شطب العبارة الخافضة</span><span class="en-block en-only">Cross Out Prepositional Phrase</span>`;
+      }
+    }
+
+    // =========================================================
+    // 5. FRAGMENTS & WRITING PROCESS / LISTING (CH1 PP.14-16)
+    // =========================================================
+    var fragFixes = [
+      {
+        ar: `<strong>التصحيح:</strong> <bdi dir="ltr" class="en-inline"><u>It</u> is very hot in July.</bdi> (أضفنا الفاعل <bdi dir="ltr" class="en-inline">It</bdi>).`,
+        en: `<strong>Fix:</strong> <em><u>It</u> is very hot in July.</em> (Added the missing subject <em>It</em>).`
+      },
+      {
+        ar: `<strong>التصحيح:</strong> <bdi dir="ltr" class="en-inline">The students <u>are</u> studying in the library.</bdi> (أضفنا الفعل المساعد <bdi dir="ltr" class="en-inline">are</bdi>).`,
+        en: `<strong>Fix:</strong> <em>The students <u>are</u> studying in the library.</em> (Added helper verb <em>are</em>).`
+      },
+      {
+        ar: `<strong>التصحيح:</strong> <bdi dir="ltr" class="en-inline">Because I forgot my textbook, <u>I borrowed one from Sara</u>.</bdi> (أكملنا المعنى بجملة مستقلة).`,
+        en: `<strong>Fix:</strong> <em>Because I forgot my textbook, <u>I borrowed one from Sara</u>.</em> (Attached an independent clause).`
+      }
+    ];
+
+    function revealFragFix(idx) {
+      var box = document.getElementById('frag-fix-' + idx);
+      var f = fragFixes[idx];
+      if (!box || !f) return;
+      box.className = 'quiz-feedback fb-ok is-visible';
+      box.innerHTML = `<div class="ar-block">${f.ar}</div><div class="en-block en-only">${f.en}</div>`;
+    }
+
+    var processDetails = [
+      {
+        ar: `<strong>الخطوة 1 (Prewriting - Listing):</strong> اختر موضوعاً وحدده، ثم اكتب قائمة سريعة بكل كلمة أو عبارة تخطر ببالك دون توقف للتصحيح أو الترتيب.`,
+        en: `<strong>Step 1 (Prewriting - Listing):</strong> Narrow your topic and jot down every idea or phrase that comes to mind without worrying about order or errors.`
+      },
+      {
+        ar: `<strong>الخطوة 2 (Organizing):</strong> راجع قائمتك، اشطب الأفكار المكررة أو البعيدة عن الموضوع، ثم رتب الأفكار الجيدة في مخطط بسيط (<bdi dir="ltr" class="en-inline">Outline</bdi>).`,
+        en: `<strong>Step 2 (Organizing):</strong> Cross out off-topic or repeated items from your list, group related ideas, and make a simple outline.`
+      },
+      {
+        ar: `<strong>الخطوة 3 (Writing Rough Draft):</strong> اكتب المسودة الأولى بسرعة متبعاً المخطط، ولا تقلق من الأخطاء الإملائية أو النحوية في هذه المرحلة.`,
+        en: `<strong>Step 3 (Writing):</strong> Write your rough draft steadily from your outline. Focus on getting ideas on paper rather than perfection.`
+      },
+      {
+        ar: `<strong>الخطوة 4 (Polishing):</strong> تنقسم إلى مرحلتين: <strong>المراجعة (Revising)</strong> لتحسين المحتوى والتسلسل والوضوح، ثم <strong>التحرير (Editing)</strong> لتصحيح القواعد والترقيم والحروف الكبيرة.`,
+        en: `<strong>Step 4 (Polishing):</strong> First <strong>Revise</strong> (big-picture content, unity, organization), then <strong>Edit</strong> (grammar, punctuation, capitalization, spelling).`
+      }
+    ];
+
+    function selectProcessStep(idx) {
+      for (var i = 0; i < 4; i++) {
+        var el = document.getElementById('pstep-' + i);
+        if (el) el.classList.toggle('is-active', i === idx);
+      }
+      var box = document.getElementById('process-step-detail');
+      var d = processDetails[idx];
+      if (box && d) {
+        box.innerHTML = `<div class="ar-block">${d.ar}</div><div class="en-block en-only">${d.en}</div>`;
+      }
+    }
+
+    var listingItems = [
+      { text: `patient with questions`, offTopic: false },
+      { text: `explains ideas clearly`, offTopic: false },
+      { text: `drives a blue car`, offTopic: true },
+      { text: `always prepared for class`, offTopic: false },
+      { text: `likes chocolate ice cream`, offTopic: true },
+      { text: `encourages students`, offTopic: false },
+      { text: `lives near the park`, offTopic: true }
+    ];
+    var listingCrossed = {};
+
+    function renderListingChips() {
+      var box = document.getElementById('listing-chips-box');
+      if (!box) return;
+      var html = '';
+      for (var i = 0; i < listingItems.length; i++) {
+        var cls = listingCrossed[i] ? 'listing-chip is-crossed' : 'listing-chip';
+        html += `<button type="button" class="${cls}" id="lchip-${i}" onclick="toggleListingItem(${i})">${listingItems[i].text}</button>`;
+      }
+      box.innerHTML = html;
+    }
+
+    function toggleListingItem(idx) {
+      listingCrossed[idx] = !listingCrossed[idx];
+      renderListingChips();
+    }
+
+    function checkListingFilter() {
+      var allGood = true;
+      for (var i = 0; i < listingItems.length; i++) {
+        var chip = document.getElementById('lchip-' + i);
+        var crossed = !!listingCrossed[i];
+        if (crossed !== listingItems[i].offTopic) {
+          allGood = false;
+        }
+        if (chip && !crossed && !listingItems[i].offTopic) {
+          chip.classList.add('is-kept');
+        }
+      }
+      var fb = document.getElementById('listing-feedback');
+      if (fb) {
+        fb.className = allGood ? 'feedback-msg msg-ok' : 'feedback-msg msg-err';
+        fb.innerHTML = allGood
+          ? `<div class="ar-block">ممتاز! شطبت الأفكار الخارجة عن الموضوع (<bdi dir="ltr" class="en-inline">blue car, ice cream, near the park</bdi>) وأبقيت الصفات التعليمية المناسبة للمخطط.</div><div class="en-block en-only">Spot-on! You crossed out the 3 off-topic ideas and kept the 4 qualities ready for your outline.</div>`
+          : `<div class="ar-block">حاول مجدداً: ابحث عن 3 تفاصيل شخصية لا علاقة لها بـ «صفات المعلم الناجح» واشطبها.</div><div class="en-block en-only">Try again: find and cross out the 3 personal details unrelated to teaching qualities.</div>`;
+      }
+    }
+
+    function resetListingFilter() {
+      listingCrossed = {};
+      renderListingChips();
+      var fb = document.getElementById('listing-feedback');
+      if (fb) {
+        fb.className = 'feedback-msg';
+        fb.innerHTML = `<span class="ar-block">اضغط على العناصر غير المتعلقة بموضوع «صفات المعلم الناجح» لشطبها.</span><span class="en-block en-only">Click off-topic ideas to cross them out.</span>`;
+      }
+    }
+
+    // =========================================================
+    // 6. CHAPTER 2 TIME ORDER SIGNALS & COMPOUND BUILDER
+    // =========================================================
+    var timeSignalQuestions = [
+      {
+        prompt: `____ I checked my notes before the exam.`,
+        opts: [`First,`, `First`],
+        correct: 0,
+        ar: `كلمة <bdi dir="ltr" class="en-inline">First,</bdi> في بداية الجملة تأخذ فاصلة بعدها.`,
+        en: `<em>First,</em> at the beginning of a sentence requires a comma.`
+      },
+      {
+        prompt: `____ the teacher handed out the test papers.`,
+        opts: [`Then,`, `Then`],
+        correct: 1,
+        ar: `استثناء مهم: كلمة <bdi dir="ltr" class="en-inline">Then</bdi> (وكذلك <bdi dir="ltr" class="en-inline">Soon</bdi>) لا تأخذ فاصلة بعدها!`,
+        en: `Key exception: Do NOT put a comma after <em>Then</em> or <em>Soon</em>.`
+      },
+      {
+        prompt: `____ we heard a loud noise outside.`,
+        opts: [`After a while,`, `After a while`],
+        correct: 0,
+        ar: `العبارة الزمنية <bdi dir="ltr" class="en-inline">After a while,</bdi> في بداية الجملة تتبعها فاصلة دائماً.`,
+        en: `Time phrases like <em>After a while,</em> take a comma at the start of a sentence.`
+      }
+    ];
+
+    function renderTimeSignalCards() {
+      var box = document.getElementById('time-signal-cards');
+      if (!box) return;
+      var html = '';
+      for (var i = 0; i < timeSignalQuestions.length; i++) {
+        var q = timeSignalQuestions[i];
+        html += `
+          <div class="frag-card">
+            <div class="en-only" style="font-weight: 600;">${q.prompt}</div>
+            <div class="btn-row">
+              <button type="button" class="quiz-opt-btn" id="ts-${i}-0" onclick="checkTimeSignal(${i}, 0)">${q.opts[0]}</button>
+              <button type="button" class="quiz-opt-btn" id="ts-${i}-1" onclick="checkTimeSignal(${i}, 1)">${q.opts[1]}</button>
+            </div>
+            <div class="quiz-feedback" id="ts-fb-${i}"></div>
+          </div>
+        `;
+      }
+      box.innerHTML = html;
+    }
+
+    function checkTimeSignal(qIdx, optIdx) {
+      var q = timeSignalQuestions[qIdx];
+      var b0 = document.getElementById('ts-' + qIdx + '-0');
+      var b1 = document.getElementById('ts-' + qIdx + '-1');
+      if (b0) b0.classList.remove('opt-correct', 'opt-wrong');
+      if (b1) b1.classList.remove('opt-correct', 'opt-wrong');
+
+      var chosen = document.getElementById('ts-' + qIdx + '-' + optIdx);
+      var ok = optIdx === q.correct;
+      if (chosen) chosen.classList.add(ok ? 'opt-correct' : 'opt-wrong');
+
+      var fb = document.getElementById('ts-fb-' + qIdx);
+      if (fb) {
+        fb.className = ok ? 'quiz-feedback fb-ok is-visible' : 'quiz-feedback fb-err is-visible';
+        fb.innerHTML = `<div class="ar-block">${q.ar}</div><div class="en-block en-only">${q.en}</div>`;
+      }
+    }
+
+    var compoundScenarios = [
+      {
+        c1: `The earthquake shook the building`,
+        c2: `several windows broke.`,
+        best: `and`,
+        ar: `<strong>الإضافة (<bdi dir="ltr" class="en-inline">, and</bdi>):</strong> الجملة الثانية تضيف حدثاً متناسقاً وقع بعد الأول.`,
+        en: `<strong>Addition (, and):</strong> The second clause adds a related event.`
+      },
+      {
+        c1: `We tried to open the front door`,
+        c2: `it was completely jammed.`,
+        best: `but`,
+        ar: `<strong>التناقض (<bdi dir="ltr" class="en-inline">, but</bdi>):</strong> حاولنا فتح الباب، لكن النتيجة كانت معاكسة تماماً.`,
+        en: `<strong>Contrast (, but):</strong> Shows an unexpected or opposite outcome.`
+      },
+      {
+        c1: `The power went out`,
+        c2: `we lit three candles.`,
+        best: `so`,
+        ar: `<strong>النتيجة (<bdi dir="ltr" class="en-inline">, so</bdi>):</strong> انقطاع الكهرباء سبب، وإشعال الشموع هو النتيجة.`,
+        en: `<strong>Result (, so):</strong> Lighting candles is the direct result of the power outage.`
+      },
+      {
+        c1: `You can review Chapter 1 tonight`,
+        c2: `you can practice Chapter 2 first.`,
+        best: `or`,
+        ar: `<strong>الاختيار (<bdi dir="ltr" class="en-inline">, or</bdi>):</strong> تطرح الجملتان خيارين بديلين.`,
+        en: `<strong>Choice (, or):</strong> Presents two equal alternatives.`
+      }
+    ];
+    var currentCompoundIdx = 0;
+
+    function selectCompoundScenario(idx) {
+      currentCompoundIdx = idx;
+      for (var i = 0; i < compoundScenarios.length; i++) {
+        var b = document.getElementById('cmp-sc-' + i);
+        if (b) b.classList.toggle('active-tab', i === idx);
+      }
+      renderCompoundStage(compoundScenarios[idx].best, true);
+    }
+
+    function testConjunction(conj) {
+      var sc = compoundScenarios[currentCompoundIdx];
+      var isBest = conj === sc.best;
+      renderCompoundStage(conj, isBest);
+    }
+
+    function renderCompoundStage(conj, isBest) {
+      var sc = compoundScenarios[currentCompoundIdx];
+      var stage = document.getElementById('compound-builder-stage');
+      var fb = document.getElementById('compound-feedback');
+      if (stage) {
+        stage.innerHTML = `<span class="sv-subj">${sc.c1}</span> <span class="tok tok-conj">, ${conj}</span> <span class="sv-verb">${sc.c2}</span>`;
+      }
+      if (fb) {
+        fb.className = isBest ? 'feedback-msg msg-ok' : 'feedback-msg msg-err';
+        fb.innerHTML = isBest
+          ? `<div class="ar-block">${sc.ar}</div><div class="en-block en-only">${sc.en}</div>`
+          : `<div class="ar-block">أداة الربط <bdi dir="ltr" class="en-inline">, ${conj}</bdi> لا تناسب العلاقة المنطقية هنا. جرب أداة أخرى!</div><div class="en-block en-only">The conjunction <em>, ${conj}</em> does not fit the logical relationship here. Try another!</div>`;
+      }
+    }
+
+    // =========================================================
+    // 7. CHAPTER 1 & CHAPTER 2 QUIZZES (8 + 8 = 16 QUESTIONS)
+    // =========================================================
+    var ch1Questions = [
+      {
+        qAr: `1. أي مما يلي ينطبق على الكتابة الأكاديمية (ص3)؟`,
+        qEn: `1. Which statement is true about Academic Writing (p. 3)?`,
+        opts: [`Uses slang and contractions`, `Avoids contractions like isn't`, `Only tells fictional stories`, `Never needs indentation`],
+        correct: 1,
+        fbAr: `في الكتابة الأكاديمية نتجنب العامية والاختصارات (نكتب is not بدلاً من isn't).`,
+        fbEn: `Academic writing avoids slang and contractions (write "is not" instead of "isn't").`
+      },
+      {
+        qAr: `2. ما هي الفقرة (Paragraph) حسب ص3؟`,
+        qEn: `2. How is a paragraph defined (p. 3)?`,
+        opts: [`Exactly five sentences`, `Related sentences discussing one main idea`, `A list of unrelated facts`, `Always ten sentences long`],
+        correct: 1,
+        fbAr: `الفقرة هي مجموعة جمل مترابطة تناقش فكرة رئيسية واحدة بغض النظر عن عدد الجمل.`,
+        fbEn: `A paragraph is a group of related sentences discussing one main idea.`
+      },
+      {
+        qAr: `3. أي جملة تطبق قواعد الحروف الكبيرة (ص7–9) بشكل صحيح؟`,
+        qEn: `3. Which sentence uses Capitalization Rules correctly (pp. 7–9)?`,
+        opts: [`I study Biology and french in Summer.`, `I study biology 101 and French in summer.`, `i study Biology 101 and French in summer.`, `I study Biology 101 and French in summer.`],
+        correct: 3,
+        fbAr: `تُكَبَّر Biology 101 لوجود رقم مقرر، واللغة French، بينما الفصول مثل summer تبقى صغيرة.`,
+        fbEn: `Biology 101 (course number) and French (language) are capitalized, while seasons (summer) stay lowercase.`
+      },
+      {
+        qAr: `4. اختر الفعل الصحيح: "One of my classmates ____ in Tokyo."`,
+        qEn: `4. Choose the correct verb: "One of my classmates ____ in Tokyo."`,
+        opts: [`live`, `lives`, `are living`, `were living`],
+        correct: 1,
+        fbAr: `اشطب العبارة الخافضة (of my classmates)؛ الفاعل هو One (مفرد) لذا نختار lives.`,
+        fbEn: `Cross out "of my classmates." The subject is "One" (singular) → lives.`
+      },
+      {
+        qAr: `5. اختر الفعل الصحيح: "Everyone in the two classes ____ ready."`,
+        qEn: `5. Choose the correct verb: "Everyone in the two classes ____ ready."`,
+        opts: [`are`, `were`, `is`, `have been`],
+        correct: 2,
+        fbAr: `كلمة Everyone مفردة دائماً وتأخذ الفعل المفرد is.`,
+        fbEn: `"Everyone" is always singular → is.`
+      },
+      {
+        qAr: `6. اختر الفعل الصحيح: "All of the homework ____ very easy."`,
+        qEn: `6. Choose the correct verb: "All of the homework ____ very easy."`,
+        opts: [`were`, `are`, `was`, `have been`],
+        correct: 2,
+        fbAr: `كلمة All متغيرة؛ ولأن homework اسم غير معدود (مفرد) فإنها تأخذ was.`,
+        fbEn: `"All" depends on the noun after "of." "Homework" is uncountable (singular) → was.`
+      },
+      {
+        qAr: `7. أي العبارات التالية تُعد جملة ناقصة (Sentence Fragment)؟`,
+        qEn: `7. Which of the following is a Sentence Fragment (pp. 14–15)?`,
+        opts: [`The sun rose early.`, `Students laughed and talked.`, `Because the train arrived late.`, `She wrote a clear paragraph.`],
+        correct: 2,
+        fbAr: `"Because the train arrived late." جملة تابعة غير مكتملة المعنى وحدها (Fragment).`,
+        fbEn: `"Because the train arrived late." is a dependent clause lacking an independent thought.`
+      },
+      {
+        qAr: `8. ما الغرض من خطوة قوائم الأفكار (Listing) في عملية الكتابة (ص15–16)؟`,
+        qEn: `8. What is the goal of Listing in the Writing Process (pp. 15–16)?`,
+        opts: [`Checking spelling and commas`, `Brainstorming ideas quickly without editing`, `Writing the final clean copy`, `Counting total words`],
+        correct: 1,
+        fbAr: `تقنية Listing هي عصف ذهني سريع لجمع الأفكار قبل شطب غير المناسب وبناء المخطط.`,
+        fbEn: `Listing is a prewriting technique for brainstorming ideas freely before organizing.`
+      }
+    ];
+
+    var ch2Questions = [
+      {
+        qAr: `1. كيف تُرتَّب الأفكار داخل الفقرة السردية (Narrative Paragraph) في ص24؟`,
+        qEn: `1. How are events organized in a Narrative Paragraph (p. 24)?`,
+        opts: [`From most expensive to cheapest`, `In time order (chronological order)`, `Alphabetically`, `Randomly`],
+        correct: 1,
+        fbAr: `الفقرة السردية تروي القصة أو الأحداث وفق تسلسلها الزمني (Time Order).`,
+        fbEn: `Narrative paragraphs organize events in chronological / time order.`
+      },
+      {
+        qAr: `2. أي إشارة زمنية لا نضع بعدها فاصلة في بداية الجملة (ص25)؟`,
+        qEn: `2. Which time order signal does NOT take a comma after it (p. 25)?`,
+        opts: [`First`, `After that`, `Then`, `Finally`],
+        correct: 2,
+        fbAr: `كلمة Then (وكذلك Soon) لا تأخذ فاصلة بعدها، بعكس First, / Finally, / After that,.`,
+        fbEn: `Do not place a comma after "Then" or "Soon."`
+      },
+      {
+        qAr: `3. أي الجمل التالية تُعد جملة مركبة (Compound Sentence) صحيحة الترقيم؟`,
+        qEn: `3. Which sentence is a correctly punctuated Compound Sentence?`,
+        opts: [`He studied hard and passed the exam.`, `He studied hard, he passed the exam.`, `He studied hard, so he passed the exam.`, `He studied hard so, he passed the exam.`],
+        correct: 2,
+        fbAr: `الجملة المركبة تحتاج جملتين مستقلتين بينهما فاصلة ثم أداة ربط (, so).`,
+        fbEn: `A compound sentence joins two independent clauses with a comma before the conjunction (, so).`
+      },
+      {
+        qAr: `4. صنّف الجملة: "Maria opened her book and started reading."`,
+        qEn: `4. Classify: "Maria opened her book and started reading."`,
+        opts: [`Compound sentence (missing a comma)`, `Simple sentence with a compound verb (S V V)`, `Comma splice error`, `Sentence fragment`],
+        correct: 1,
+        fbAr: `الفاعل واحد (Maria) مع فعلين (opened ... and started)، فهي جملة بسيطة (S V V) ولا تحتاج فاصلة!`,
+        fbEn: `One subject (Maria) + two verbs (opened, started) = Simple sentence (S V V), no comma needed.`
+      },
+      {
+        qAr: `5. أي أداة ربط تناسب التناقض في: "It was cold, ____ we swam in the sea."؟`,
+        qEn: `5. Which conjunction fits contrast: "It was cold, ____ we swam in the sea."?`,
+        opts: [`so`, `and`, `but`, `or`],
+        correct: 2,
+        fbAr: `أداة الربط but تُستخدم لإظهار التناقض بين فكرتين.`,
+        fbEn: `"but" connects two contrasting ideas.`
+      },
+      {
+        qAr: `6. ما اسم الخطأ في الجملة: "The alarm rang, we ran outside."؟`,
+        qEn: `6. What error occurs in: "The alarm rang, we ran outside."?`,
+        opts: [`Capitalization error`, `Comma splice`, `Prepositional phrase trap`, `Correct compound sentence`],
+        correct: 1,
+        fbAr: `ربط جملتين مستقلتين بفاصلة فقط دون أداة ربط يُسمى Comma Splice.`,
+        fbEn: `Joining two independent clauses with only a comma is a Comma Splice.`
+      },
+      {
+        qAr: `7. أي جملة تعبّر عن خيارين بديلين (Choice)؟`,
+        qEn: `7. Which compound sentence expresses a choice?`,
+        opts: [`Stay inside, or take an umbrella.`, `Stay inside, so take an umbrella.`, `Stay inside, and take an umbrella.`, `Stay inside, but take an umbrella.`],
+        correct: 0,
+        fbAr: `أداة الربط or تُستخدم لتقديم خيارين أو بديلين.`,
+        fbEn: `"or" shows alternatives or choices.`
+      },
+      {
+        qAr: `8. حسب تعاريف ص33: ما هي الـ Independent Clause؟`,
+        qEn: `8. According to p. 33 definitions, what is an Independent Clause?`,
+        opts: [`A prepositional phrase`, `A group of words with S+V that can stand alone`, `A sentence missing a verb`, `Only a transition word`],
+        correct: 1,
+        fbAr: `الجملة المستقلة (Independent Clause) تحتوي على فاعل وفعل ومعنى كامل ويمكنها الوقوف وحدها.`,
+        fbEn: `An independent clause has S + V, expresses a complete thought, and can stand alone.`
+      }
+    ];
+
+    function renderQuiz(chapterNum, questions, containerId) {
+      var box = document.getElementById(containerId);
+      if (!box) return;
+      var savedMap = chapterNum === 1 ? appState.ch1Answers : appState.ch2Answers;
+      var html = '';
+      for (var i = 0; i < questions.length; i++) {
+        var q = questions[i];
+        var userAns = savedMap[i];
+        var answered = typeof userAns === 'number';
+        html += `<div class="quiz-item">
+          <p class="quiz-q-title ar-block">${q.qAr}</p>
+          <p class="quiz-q-title en-block en-only">${q.qEn}</p>
+          <div class="quiz-options">`;
+        for (var j = 0; j < q.opts.length; j++) {
+          var cls = 'quiz-opt-btn';
+          if (answered) {
+            if (j === q.correct) cls += ' opt-correct';
+            else if (j === userAns) cls += ' opt-wrong';
+          }
+          html += `<button type="button" class="${cls}" onclick="answerQuiz(${chapterNum}, ${i}, ${j})"><span class="en-inline" style="color: inherit;">${q.opts[j]}</span></button>`;
+        }
+        var fbCls = 'quiz-feedback';
+        var fbHtml = '';
+        if (answered) {
+          var ok = userAns === q.correct;
+          fbCls += ok ? ' fb-ok is-visible' : ' fb-err is-visible';
+          fbHtml = `<div class="ar-block">${ok ? 'إجابة صحيحة: ' : 'إجابة غير دقيقة: '}${q.fbAr}</div><div class="en-block en-only">${ok ? 'Correct: ' : 'Incorrect: '}${q.fbEn}</div>`;
+        }
+        html += `</div><div class="${fbCls}">${fbHtml}</div></div>`;
+      }
+      box.innerHTML = html;
+      updateQuizScores();
+    }
+
+    function answerQuiz(chapterNum, qIdx, optIdx) {
+      if (chapterNum === 1) {
+        appState.ch1Answers[qIdx] = optIdx;
+        renderQuiz(1, ch1Questions, 'ch1-quiz-container');
+      } else {
+        appState.ch2Answers[qIdx] = optIdx;
+        renderQuiz(2, ch2Questions, 'ch2-quiz-container');
+      }
+      saveStateSafe();
+    }
+
+    function updateQuizScores() {
+      var s1 = 0;
+      for (var i = 0; i < ch1Questions.length; i++) {
+        if (appState.ch1Answers[i] === ch1Questions[i].correct) s1++;
+      }
+      var s2 = 0;
+      for (var j = 0; j < ch2Questions.length; j++) {
+        if (appState.ch2Answers[j] === ch2Questions[j].correct) s2++;
+      }
+      var b1 = document.getElementById('ch1-score-badge');
+      var b2 = document.getElementById('ch2-score-badge');
+      var tot = document.getElementById('total-mastery-text');
+      if (b1) b1.textContent = s1 + ' / ' + ch1Questions.length;
+      if (b2) b2.textContent = s2 + ' / ' + ch2Questions.length;
+      if (tot) tot.textContent = (s1 + s2) + ' / ' + (ch1Questions.length + ch2Questions.length);
+    }
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.innerHTML = `<span class="ar-block">اضغط مرة أخرى للتأكيد</span><span class="en-block en-only">Click again to confirm reset</span>`;
+        return;
+      }
+      appState.ch1Answers = {};
+      appState.ch2Answers = {};
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.innerHTML = `<span class="ar-block">تصفير جميع الإجابات والبدء من جديد</span><span class="en-block en-only">Reset All Progress</span>`;
+      }
+      renderQuiz(1, ch1Questions, 'ch1-quiz-container');
+      renderQuiz(2, ch2Questions, 'ch2-quiz-container');
+      saveStateSafe();
+    }
+
+    // =========================================================
+    // 8. STATE PERSISTENCE & INITIALIZATION
+    // =========================================================
+    async function saveStateSafe() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {}
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.langMode) appState.langMode = saved.langMode;
+            if (saved.ch1Answers) appState.ch1Answers = saved.ch1Answers;
+            if (saved.ch2Answers) appState.ch2Answers = saved.ch2Answers;
+          }
+        } catch (e) {}
+      }
+
+      setLangMode(appState.langMode);
+      loadCapSentence(0);
+      selectSVCase(0);
+      selectProcessStep(0);
+      renderListingChips();
+      renderTimeSignalCards();
+      selectCompoundScenario(0);
+      renderQuiz(1, ch1Questions, 'ch1-quiz-container');
+      renderQuiz(2, ch2Questions, 'ch2-quiz-container');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
